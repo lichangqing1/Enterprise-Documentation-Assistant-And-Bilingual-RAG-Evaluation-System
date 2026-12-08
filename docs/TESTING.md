@@ -15,10 +15,10 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-FAISS tests or manual FAISS runs require:
+Optional FAISS runs require:
 
 ```bash
-.venv/bin/python -m pip install -r requirements-vector.txt
+.venv/bin/python -m pip install -r requirements-vector.txt -c requirements.txt
 ```
 
 The default test and evaluation path does not require the optional vector dependencies or an API key.
@@ -29,13 +29,13 @@ The default test and evaluation path does not require the optional vector depend
 .venv/bin/python -m pytest -q
 ```
 
-Current verified result:
+Portfolio review result, run in an isolated copy based on `ffc63a3`:
 
 ```text
 181 passed
 ```
 
-This number describes the current repository test collection. It is separate from benchmark case counts.
+The repository pytest run passed 181 tests in 3.01 seconds. The four suite totals below and the quality-gate result refer to saved artifacts from prior runs.
 
 ## Evaluation Suites
 
@@ -99,6 +99,8 @@ Automated tests inject mocked clients into `ask_grounded_llm_question()`. They v
 
 A manual live OpenAI-compatible provider smoke check was previously reported as three successful requests. That check is not part of pytest, CI, or the saved benchmark artifacts. The repository does not store its credentials or raw responses. Repeating a live check requires the operator to configure a provider explicitly and review data-handling requirements first.
 
+The portfolio review did not execute a real-provider test or perform FAISS model loading, indexing, and search.
+
 ## Regression Quality Gates
 
 Run after generating the main summary:
@@ -136,6 +138,10 @@ Current saved summary: 9/9 gates passed. Thresholds are not relaxed to make a ru
 
 Evaluation runners write generated artifacts under `results/` and append selected run metadata under `logs/`. Review changed artifacts before committing.
 
+## Before/After replay
+
+Use the [isolated replay guide](../reports/before-after/README.md) to reproduce the warranty refusal and permission validation comparisons. It explains the 6 samples, 24 observations, metric denominators, and evidence files. The replay writes its output beside the runner. Run it in a disposable copy to preserve the original reports. The portfolio recheck reproduced both CSVs byte for byte.
+
 ## Legacy Compatibility Tests
 
 The historical AI-assisted testing workflow remains available:
@@ -146,6 +152,8 @@ The historical AI-assisted testing workflow remains available:
 ```
 
 This workflow is preserved for backward compatibility. It is not required for enterprise document upload, indexing, retrieval, or Q&A.
+
+`tests/test_generated_assets.py` executes generated JSON cases. The separately emitted `test_assets/generated_cases/generated_pytest_cases.py` still imports the obsolete `src.evaluator` path. Explicit collection of that Python template previously reproduced a `ModuleNotFoundError`. The default generated-asset test entry point does not collect the emitted template.
 
 ## Dashboard Quality Categories
 

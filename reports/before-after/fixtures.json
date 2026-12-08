@@ -1,0 +1,58 @@
+{
+  "versions": {
+    "A": {
+      "before": "9513f01103841eb848de7a89bcb0f34546ec17c5",
+      "after": "efbe203980703018a9268c2cdc65483098643ca7"
+    },
+    "B": {
+      "before": "aed1d7026e2762d8a0cbba153674d4f65d069436",
+      "after": "7a41918549a9b7e5fcafe5f05f3e5eef44807355"
+    }
+  },
+  "corpus_commit": "9513f01103841eb848de7a89bcb0f34546ec17c5",
+  "settings": {"chunk_size": 500, "overlap": 100, "top_k": 3, "semantic_backend": "local"},
+  "retrieval_modes": {"A": "hybrid", "B": "lexical"},
+  "two_year_policy": "# Warranty Policy\n\nThe company provides a two-year warranty for electronic products.\n",
+  "access_policy": "Contractors are not permitted to access company systems remotely.\nContractors may access approved systems only while physically on site and supervised by an authorized employee.\n\n**Q: Can contractors access company systems remotely?**\nA: No. Contractors may only access approved resources on site under authorized supervision.",
+  "samples": [
+    {
+      "id": "A-01", "experiment": "A", "corpus": "legacy",
+      "question": "Does the company provide a two-year warranty?",
+      "expected": "refused", "required_phrases": [],
+      "origin": "efbe203:data/evaluation/challenge_questions.csv, data row 7"
+    },
+    {
+      "id": "A-02", "experiment": "A", "corpus": "legacy",
+      "question": "How long is the limited warranty for most electronic products?",
+      "expected": "accepted", "required_phrases": ["one-year limited warranty"],
+      "origin": "data/evaluation/rag_eval_en.csv, data row 13"
+    },
+    {
+      "id": "A-03", "experiment": "A", "corpus": "synthetic_warranty",
+      "question": "Does the company provide a two-year warranty?",
+      "expected": "accepted", "required_phrases": ["provides a two-year warranty"],
+      "origin": "synthetic positive control, replaces warranty_policy.md only"
+    },
+    {
+      "id": "B-01", "experiment": "B", "corpus": "enterprise",
+      "question": "Can contractors access systems remotely?",
+      "mock_answer": "No, contractors may only access approved resources on site under authorized supervision and are not permitted to access company systems remotely.",
+      "expected": "accepted", "required_phrases": ["only access approved resources on site under authorized supervision", "not permitted to access company systems remotely"],
+      "origin": "7a41918:tests/test_grounded_llm.py::test_observed_live_coordinated_permission_answer_is_grounded"
+    },
+    {
+      "id": "B-02", "experiment": "B", "corpus": "enterprise",
+      "question": "Can contractors access systems remotely?",
+      "mock_answer": "Contractors are allowed to access company systems remotely.",
+      "expected": "contradiction_rejected", "required_phrases": [],
+      "origin": "negative control using the same explicit remote prohibition"
+    },
+    {
+      "id": "B-03", "experiment": "B", "corpus": "enterprise",
+      "question": "Can contractors access approved systems while physically on site and supervised by an authorized employee?",
+      "mock_answer": "Contractors may access approved systems only while physically on site and supervised by an authorized employee.",
+      "expected": "accepted", "required_phrases": ["only while physically on site", "supervised by an authorized employee"],
+      "origin": "positive control using the cited policy sentence verbatim"
+    }
+  ]
+}

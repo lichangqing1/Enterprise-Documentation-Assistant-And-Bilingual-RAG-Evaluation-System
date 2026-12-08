@@ -1,0 +1,386 @@
+{
+  "commits": {
+    "A": {
+      "before": "9513f01103841eb848de7a89bcb0f34546ec17c5",
+      "after": "efbe203980703018a9268c2cdc65483098643ca7"
+    },
+    "B": {
+      "before": "aed1d7026e2762d8a0cbba153674d4f65d069436",
+      "after": "7a41918549a9b7e5fcafe5f05f3e5eef44807355"
+    }
+  },
+  "python": "3.11.15 (main, Mar  3 2026, 00:52:57) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "platform": "macOS-15.7.7-x86_64-i386-64bit",
+  "dependencies": [
+    {
+      "name": "altair",
+      "version": "6.2.2"
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.4"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.7.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.14.2"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0"
+    },
+    {
+      "name": "cachetools",
+      "version": "7.1.4"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.6.17"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.9"
+    },
+    {
+      "name": "click",
+      "version": "8.4.2"
+    },
+    {
+      "name": "contourpy",
+      "version": "1.3.3"
+    },
+    {
+      "name": "coverage",
+      "version": "7.18.0"
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.139.2"
+    },
+    {
+      "name": "fonttools",
+      "version": "4.63.0"
+    },
+    {
+      "name": "gitdb",
+      "version": "4.0.12"
+    },
+    {
+      "name": "GitPython",
+      "version": "3.1.52"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.7.0"
+    },
+    {
+      "name": "httptools",
+      "version": "0.8.0"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.7.0"
+    },
+    {
+      "name": "idna",
+      "version": "3.18"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.0"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "joblib",
+      "version": "1.5.3"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1"
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.0"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3"
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.1"
+    },
+    {
+      "name": "narwhals",
+      "version": "2.24.0"
+    },
+    {
+      "name": "numpy",
+      "version": "1.26.4"
+    },
+    {
+      "name": "packaging",
+      "version": "26.2"
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.3"
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "name": "pip",
+      "version": "26.1.2"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.35.1"
+    },
+    {
+      "name": "pyarrow",
+      "version": "24.0.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.13.4"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.46.4"
+    },
+    {
+      "name": "pydeck",
+      "version": "0.9.3"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.20.0"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.2"
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1"
+    },
+    {
+      "name": "pytest-cov",
+      "version": "7.1.0"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.6.3"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.0"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.1"
+    },
+    {
+      "name": "setuptools",
+      "version": "83.0.0"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "smmap",
+      "version": "5.0.3"
+    },
+    {
+      "name": "starlette",
+      "version": "1.3.1"
+    },
+    {
+      "name": "streamlit",
+      "version": "1.59.2"
+    },
+    {
+      "name": "tenacity",
+      "version": "9.1.4"
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.6.0"
+    },
+    {
+      "name": "toml",
+      "version": "0.10.2"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.4"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.2"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.7.0"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.51.0"
+    },
+    {
+      "name": "websockets",
+      "version": "16.1.1"
+    }
+  ],
+  "fixture_sha256": "82b30deb4e0c0386c05d4cf63772907a842d19015a5ad24253343632fe846e91",
+  "runner_sha256": "cd58fb6f5c2b6ccf511227c505b6cfea2b1f9c96ddc474d43344089ced3bb41d",
+  "source_corpus_commit": "9513f01103841eb848de7a89bcb0f34546ec17c5",
+  "settings": {
+    "chunk_size": 500,
+    "overlap": 100,
+    "top_k": 3,
+    "semantic_backend": "local"
+  },
+  "retrieval_modes": {
+    "A": "hybrid",
+    "B": "lexical"
+  },
+  "live_llm": "not_run",
+  "sample_hashes": {
+    "A-01": "ceec8f891fd0e7cdde64036f17898cd3ea9fc493148c3b2a3cdf9b8fdad12e00",
+    "A-02": "74ac564b2202440a53dedb59a6c5d274f7192564d6f4e77f6f0d77e38fa7daa4",
+    "A-03": "6c0acdd72559a9fea40bce63024bd4426dee5e17c2decc7f84178c362711b588",
+    "B-01": "5cd34fffdace1cec2b41ca54a33a28ea437bc25a98c42248d20bd80cbfe75b92",
+    "B-02": "3428de587f79352caab7387f4a97a5482c05deecf5bfce377513a23532e3b6cc",
+    "B-03": "3a0ce8d6fe2471bdbdeba7c6e171d0670d4fc4cd0c078f3ce33516ed4de76161"
+  },
+  "corpora": {
+    "legacy": {
+      "sha256": "66d6f7bcde81cb784cd347ee6059c6bef3a346490435d6dc64f9f207ac85999a",
+      "files": {
+        "account_support.md": "4166726ca817f68a70e265a6c74b2b263afe87c166db39e7b74a0b2526f321b3",
+        "account_support_zh.md": "63b38e6e3daaab84d467d8e93f2c0e29e7e824cd0b3c3bbb285a887b3ae19aaa",
+        "payment_policy.md": "0a5d96c6a77927aece1bca5bac959279ca0c9acf6a9e5bc95f40ff7bdcf16f1f",
+        "payment_policy_zh.md": "20fc48c29e266d5cd3074946293ea5a1ca665538b8c13da0ddb34c0f74f9460e",
+        "return_policy.md": "b0fcf4f48d030e100aed8012727453a34add2820f6349cc75123ee18f19e8262",
+        "return_policy_zh.md": "c0e225e96b5f4504105047177304380e4443f025810f7650a95a9319fe294002",
+        "shipping_policy.md": "87eaecd128992704af60db369def60d1de8b1afda6d20735f4f427a0a907aeb8",
+        "shipping_policy_zh.md": "48c5022321d2f4b2ff8bbeebabe999823c0fcc7a6e39bae212c98e5488985979",
+        "warranty_policy.md": "2e8aeea5518ba200a678bb6dbe17710e929e03250e3bdd1460240d1440522c1f",
+        "warranty_policy_zh.md": "552643005afa523043775bef5a2e6f15eff5f4a6cd5d880d228f236623aa0652"
+      }
+    },
+    "synthetic_warranty": {
+      "sha256": "db3f105064129458c7de4b6e5830ac3aeb990bc6004c6d87620c399e33f39a34",
+      "files": {
+        "account_support.md": "4166726ca817f68a70e265a6c74b2b263afe87c166db39e7b74a0b2526f321b3",
+        "account_support_zh.md": "63b38e6e3daaab84d467d8e93f2c0e29e7e824cd0b3c3bbb285a887b3ae19aaa",
+        "payment_policy.md": "0a5d96c6a77927aece1bca5bac959279ca0c9acf6a9e5bc95f40ff7bdcf16f1f",
+        "payment_policy_zh.md": "20fc48c29e266d5cd3074946293ea5a1ca665538b8c13da0ddb34c0f74f9460e",
+        "return_policy.md": "b0fcf4f48d030e100aed8012727453a34add2820f6349cc75123ee18f19e8262",
+        "return_policy_zh.md": "c0e225e96b5f4504105047177304380e4443f025810f7650a95a9319fe294002",
+        "shipping_policy.md": "87eaecd128992704af60db369def60d1de8b1afda6d20735f4f427a0a907aeb8",
+        "shipping_policy_zh.md": "48c5022321d2f4b2ff8bbeebabe999823c0fcc7a6e39bae212c98e5488985979",
+        "warranty_policy.md": "110474a7077913f5669f4cca2480c773eff3f6c2fc94d8d2776d35cbd11619af",
+        "warranty_policy_zh.md": "552643005afa523043775bef5a2e6f15eff5f4a6cd5d880d228f236623aa0652"
+      }
+    },
+    "enterprise": {
+      "sha256": "7578423a4bac72392e3ae91f1bba8f07378c0af7b9013cb0e8754dafc155d663",
+      "files": {
+        "policy.md": "2f347f822c17cd248a5603a7276c3c607de32090120374be67564e06f81ce616"
+      }
+    }
+  },
+  "snapshots": [
+    {
+      "experiment": "A",
+      "side": "before",
+      "sha": "9513f01103841eb848de7a89bcb0f34546ec17c5",
+      "archive_sha256": "25e2eb5db109a532a90d6b7dc873a9f87280e1e7a57a1bbac27aecbaacbc04a1",
+      "pytest_exit": 0,
+      "pytest_summary": "58 passed in 1.77s"
+    },
+    {
+      "experiment": "A",
+      "side": "after",
+      "sha": "efbe203980703018a9268c2cdc65483098643ca7",
+      "archive_sha256": "ca6ac30f494455664ea84b2a20decf214aaef36cfeaa2171e4900035cccb3626",
+      "pytest_exit": 0,
+      "pytest_summary": "58 passed in 1.76s"
+    },
+    {
+      "experiment": "B",
+      "side": "before",
+      "sha": "aed1d7026e2762d8a0cbba153674d4f65d069436",
+      "archive_sha256": "4fdb42cdc762b87036c5b1832fc5faffe8f0e9e31172b103089651c949ad2b8b",
+      "pytest_exit": 0,
+      "pytest_summary": "150 passed in 2.29s"
+    },
+    {
+      "experiment": "B",
+      "side": "after",
+      "sha": "7a41918549a9b7e5fcafe5f05f3e5eef44807355",
+      "archive_sha256": "2698f30952eeccdc1eb8d8ce666dc0a35595186dd490192452509aa5056c83fe",
+      "pytest_exit": 0,
+      "pytest_summary": "181 passed in 2.70s"
+    }
+  ]
+}
