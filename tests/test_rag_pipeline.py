@@ -1,3 +1,6 @@
+import pytest
+
+
 class FakeVectorStore:
     def search(self, query, top_k=3):
         return [
@@ -46,6 +49,124 @@ class FAQStore:
             "text": self.text,
             "similarity_score": 1.0,
         }]
+
+
+@pytest.mark.parametrize("reverse_order", [False, True], ids=["source-order", "reversed"])
+@pytest.mark.parametrize(
+    "question, expected",
+    [
+        ("How long does standard shipping usually take?", ("standard",)),
+        ("How long does express delivery take?", ("express",)),
+        ("How long do standard shipping and express shipping take, respectively?", ("standard", "express")),
+        ("What are the durations for express and standard delivery?", ("express", "standard")),
+    ],
+)
+def test_extracts_only_requested_shipping_durations(question, expected, reverse_order):
+    from src.rag_pipeline import SimpleRAGPipeline
+
+    durations = {
+        "standard": "Standard shipping usually takes 4 to 6 business days.",
+        "express": "Express shipping usually takes 1 business day.",
+    }
+    sentences = list(durations.values())
+    if reverse_order:
+        sentences.reverse()
+    text = " ".join(["Standard shipping tracking expires after 30 days.", *sentences])
+    result = SimpleRAGPipeline(FAQStore(text, "delivery.md")).ask(question)
+
+    assert result["answer"] == " ".join(durations[service] for service in expected) + " Source: delivery.md."
+    assert result["retrieved_chunks"][0]["text"] == text
+
+
+def test_shipping_duration_does_not_borrow_timing_from_another_service_clause():
+    from src.rag_pipeline import SimpleRAGPipeline
+
+    text = "Standard shipping takes longer, while express shipping takes 1 business day."
+    result = SimpleRAGPipeline(FAQStore(text)).ask("How long does standard shipping take?")
+
+    assert "could not find enough information" in result["answer"].lower()
+    assert "Source:" not in result["answer"]
+
+
+def test_shipping_duration_scope_supports_bilingual_service_labels():
+    from src.rag_pipeline import SimpleRAGPipeline
+
+    text = "加急配送通常需要1个工作日。标准配送通常需要4到6个工作日。"
+    result = SimpleRAGPipeline(FAQStore(text)).ask("标准配送和加急配送分别需要多久？")
+
+    assert result["answer"] == (
+        "标准配送通常需要4到6个工作日。 加急配送通常需要1个工作日。 Source: faq.md."
+    )
+
+
+TRACKING_TERM = "Standard shipping tracking expires after 30 days."
+STANDARD_DURATION = "Standard shipping takes 3 business days."
+EXPRESS_DURATION = "Express shipping takes 1 business day."
+ECONOMY_DURATION = "Economy shipping takes 7 business days."
+
+
+@pytest.mark.parametrize("reverse_order", [False, True], ids=["as-reported", "reversed"])
+@pytest.mark.parametrize(
+    "question, sentences, expected",
+    [
+        ("When does standard shipping tracking expire?",
+         (TRACKING_TERM, STANDARD_DURATION), TRACKING_TERM),
+        ("How long does standard shipping tracking last?",
+         (TRACKING_TERM, STANDARD_DURATION), TRACKING_TERM),
+        ("How long does standard shipping take?",
+         (TRACKING_TERM, STANDARD_DURATION), STANDARD_DURATION),
+        ("How long do express shipping and economy shipping take?",
+         (EXPRESS_DURATION, ECONOMY_DURATION), f"{EXPRESS_DURATION} {ECONOMY_DURATION}"),
+        ("How long do express and economy shipping take?",
+         (EXPRESS_DURATION, ECONOMY_DURATION), f"{EXPRESS_DURATION} {ECONOMY_DURATION}"),
+        ("How long does economy shipping take?",
+         (EXPRESS_DURATION, ECONOMY_DURATION), ECONOMY_DURATION),
+        ("What are the durations for express, economy, and standard delivery?",
+         (STANDARD_DURATION, EXPRESS_DURATION, ECONOMY_DURATION),
+         f"{EXPRESS_DURATION} {ECONOMY_DURATION} {STANDARD_DURATION}"),
+        ("标准配送和次日配送分别需要多久？",
+         ("标准配送通常需要3个工作日。", "次日配送通常需要1个工作日。"),
+         "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。"),
+    ],
+    ids=["tracking-expiration", "tracking-duration", "delivery-duration", "mixed-services",
+         "shared-head", "economy-only", "three-services", "zh-mixed-services"],
+)
+def test_shipping_time_attribute_and_service_are_bound(question, sentences, expected, reverse_order):
+    from src.rag_pipeline import SimpleRAGPipeline
+
+    text = " ".join(reversed(sentences) if reverse_order else sentences)
+    result = SimpleRAGPipeline(FAQStore(text, "delivery.md")).ask(question)
+
+    assert result["answer"] == expected + " Source: delivery.md."
+    assert result["retrieved_chunks"][0]["text"] == text
+
+
+@pytest.mark.parametrize(
+    "question, text, reason",
+    [
+        ("When does standard shipping tracking expire?",
+         STANDARD_DURATION + " Express shipping tracking expires after 15 days.",
+         "no retrieved sentence sufficiently supports the question"),
+        ("How long does standard shipping take?", TRACKING_TERM,
+         "no retrieved duration for a requested shipping service"),
+        ("How long do express shipping and economy shipping take?",
+         EXPRESS_DURATION + " Economy shipping tracking expires after 30 days.",
+         "no retrieved duration for a requested shipping service"),
+        ("How long do express shipping and economy shipping tracking take?",
+         EXPRESS_DURATION + " Economy shipping tracking expires after 30 days.",
+         "could not identify every requested shipping service"),
+    ],
+    ids=["wrong-attribute-or-service", "tracking-is-not-delivery",
+         "missing-second-duration", "ambiguous-mixed-attribute"],
+)
+def test_shipping_time_does_not_return_wrong_or_partial_facts(question, text, reason):
+    from src.rag_pipeline import SimpleRAGPipeline
+
+    result = SimpleRAGPipeline(FAQStore(text, "delivery.md")).ask(question)
+
+    assert result["answer"] == SimpleRAGPipeline._safe_no_answer(reason)
+    assert "Source:" not in result["answer"]
+    assert result["retrieved_chunks"][0]["text"] == text
 
 
 def test_english_faq_returns_answer_content_without_question_marker():

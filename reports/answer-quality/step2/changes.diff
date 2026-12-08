@@ -1,0 +1,217 @@
+diff --git a/src/rag_pipeline.py b/src/rag_pipeline.py
+index f7944dc..180df5d 100644
+--- a/src/rag_pipeline.py
++++ b/src/rag_pipeline.py
+@@ -100,6 +100,56 @@ class SimpleRAGPipeline:
+         flags=re.IGNORECASE,
+     )
+ 
++    SHIPPING_SERVICE_ALIASES = {
++        "standard": "standard", "regular": "standard", "标准": "standard",
++        "express": "express", "expedited": "express", "加急": "express",
++    }
++    _EN_SHIPPING_SERVICE = r"(?:standard|regular|express|expedited)"
++    SHIPPING_TARGET_PATTERN = re.compile(
++        rf"\b(?P<first>{_EN_SHIPPING_SERVICE})(?:\s+(?:and|or)\s+"
++        rf"(?P<second>{_EN_SHIPPING_SERVICE}))?[-\s]+(?:shipping|delivery)\b"
++        r"|(?P<zh_first>标准|加急)(?:\s*[和与及、]\s*(?P<zh_second>标准|加急))?\s*(?:配送|运输)",
++        flags=re.IGNORECASE,
++    )
++    SHIPPING_DURATION_PREDICATE = re.compile(
++        r"^\s*(?:(?:usually|typically|normally)\s+)?"
++        r"(?:take[s]?\b|arrive[s]?\b|require[s]?\b|"
++        r"(?:is|are)\s+(?:delivered|completed)\b|"
++        r"(?:通常|一般)?(?:需要|需|用时|耗时|在))",
++        flags=re.IGNORECASE,
++    )
++
++    @classmethod
++    def _shipping_time_targets(cls, question: str) -> List[str]:
++        """Recognize explicitly qualified services in a duration question."""
++        if not (
++            cls._expects_temporal_answer(question)
++            or re.search(r"\bdurations\b", question, flags=re.IGNORECASE)
++        ):
++            return []
++        return list(dict.fromkeys(
++            cls.SHIPPING_SERVICE_ALIASES[service.lower()]
++            for match in cls.SHIPPING_TARGET_PATTERN.finditer(question)
++            for service in match.groups()
++            if service is not None
++        ))
++
++    @classmethod
++    def _shipping_duration_scope(cls, sentence: str) -> str | None:
++        """Require a service subject followed by its own duration predicate."""
++        match = cls.SHIPPING_TARGET_PATTERN.match(sentence)
++        if match is None or match.group("second") or match.group("zh_second"):
++            return None
++        predicate = sentence[match.end():]
++        if not cls.SHIPPING_DURATION_PREDICATE.match(predicate):
++            return None
++        # Keep the time bound to this clause rather than borrowing a duration
++        # from a second service mentioned later in the same sentence.
++        duration_clause = re.split(r"[,;，；]|\b(?:but|while|whereas)\b", predicate, maxsplit=1)[0]
++        if not cls._contains_temporal_evidence(duration_clause):
++            return None
++        return cls.SHIPPING_SERVICE_ALIASES[(match.group("first") or match.group("zh_first")).lower()]
++
+     def __init__(
+         self,
+         vector_store,
+@@ -856,6 +906,7 @@ class SimpleRAGPipeline:
+         if not question_words:
+             return self._safe_no_answer("the question does not contain a specific evidence concept")
+         expects_temporal_answer = self._expects_temporal_answer(question)
++        shipping_targets = self._shipping_time_targets(question)
+         candidate_sentences = []
+ 
+         for chunk in retrieved_chunks:
+@@ -875,6 +926,9 @@ class SimpleRAGPipeline:
+                         not expects_temporal_answer
+                         or self._contains_temporal_evidence(sentence)
+                     ),
++                    "shipping_duration_scope": (
++                        self._shipping_duration_scope(sentence) if shipping_targets else None
++                    ),
+                     "similarity_score": chunk.get("similarity_score", 0)
+                 })
+ 
+@@ -907,6 +961,20 @@ class SimpleRAGPipeline:
+             and item["evidence_coverage"] >= self.min_question_coverage
+             and item["answer_type_supported"]
+         ]
++        if shipping_targets:
++            # Duration and scope are checked together. Generic question-word
++            # coverage would drop a valid second service in a compound request.
++            selected = []
++            for target in shipping_targets:
++                candidate = next((
++                    item for item in deduplicated_candidates
++                    if item["shipping_duration_scope"] == target
++                ), None)
++                if candidate is None:
++                    return self._safe_no_answer("no retrieved duration for a requested shipping service")
++                selected.append(candidate)
++            return self._format_selected_sentences(selected)
++
+         if not useful_sentences:
+             return self._safe_no_answer("no retrieved sentence sufficiently supports the question")
+ 
+@@ -943,6 +1011,10 @@ class SimpleRAGPipeline:
+                 covered_terms.update(matched_terms)
+                 break
+ 
++        return self._format_selected_sentences(selected)
++
++    @staticmethod
++    def _format_selected_sentences(selected: List[Dict[str, object]]) -> str:
+         answer_parts = [item["sentence"] for item in selected]
+         sources = sorted({item["source"] for item in selected})
+         return " ".join(answer_parts) + f" Source: {', '.join(sources)}."
+diff --git a/tests/test_grounded_llm.py b/tests/test_grounded_llm.py
+index 6ed6bab..157a688 100644
+--- a/tests/test_grounded_llm.py
++++ b/tests/test_grounded_llm.py
+@@ -56,6 +56,35 @@ def build_index(document_dir):
+     )
+ 
+ 
++@pytest.mark.parametrize(
++    "question, expected_answer",
++    [
++        ("How long does standard shipping usually take?", "Standard shipping takes 4 business days."),
++        (
++            "How long do standard shipping and express shipping take, respectively?",
++            "Standard shipping takes 4 business days. Express shipping takes 1 business day.",
++        ),
++    ],
++)
++def test_supported_shipping_targets_still_reach_the_llm(tmp_path, question, expected_answer):
++    filename = "delivery.md"
++    add_enterprise_document(
++        filename,
++        "Express shipping takes 1 business day.\n"
++        "Standard shipping tracking expires after 30 days.\n"
++        "Standard shipping takes 4 business days.",
++        tmp_path,
++    )
++    client = MockLLMClient({"supported": True, "answer": expected_answer, "citations": [filename]})
++
++    response = ask_grounded_llm_question(question, build_index(tmp_path), tmp_path, client=client, **SETTINGS)
++
++    assert len(client.prompts) == 1
++    assert response["status"] == "answered"
++    assert response["answer"] == expected_answer
++    assert response["supporting_sources"] == [filename]
++
++
+ def ask_llm(document_dir, index, question, client=None):
+     return ask_grounded_llm_question(
+         question,
+diff --git a/tests/test_rag_pipeline.py b/tests/test_rag_pipeline.py
+index cc05189..b650317 100644
+--- a/tests/test_rag_pipeline.py
++++ b/tests/test_rag_pipeline.py
+@@ -1,3 +1,6 @@
++import pytest
++
++
+ class FakeVectorStore:
+     def search(self, query, top_k=3):
+         return [
+@@ -48,6 +51,54 @@ class FAQStore:
+         }]
+ 
+ 
++@pytest.mark.parametrize("reverse_order", [False, True], ids=["source-order", "reversed"])
++@pytest.mark.parametrize(
++    "question, expected",
++    [
++        ("How long does standard shipping usually take?", ("standard",)),
++        ("How long does express delivery take?", ("express",)),
++        ("How long do standard shipping and express shipping take, respectively?", ("standard", "express")),
++        ("What are the durations for express and standard delivery?", ("express", "standard")),
++    ],
++)
++def test_extracts_only_requested_shipping_durations(question, expected, reverse_order):
++    from src.rag_pipeline import SimpleRAGPipeline
++
++    durations = {
++        "standard": "Standard shipping usually takes 4 to 6 business days.",
++        "express": "Express shipping usually takes 1 business day.",
++    }
++    sentences = list(durations.values())
++    if reverse_order:
++        sentences.reverse()
++    text = " ".join(["Standard shipping tracking expires after 30 days.", *sentences])
++    result = SimpleRAGPipeline(FAQStore(text, "delivery.md")).ask(question)
++
++    assert result["answer"] == " ".join(durations[service] for service in expected) + " Source: delivery.md."
++    assert result["retrieved_chunks"][0]["text"] == text
++
++
++def test_shipping_duration_does_not_borrow_timing_from_another_service_clause():
++    from src.rag_pipeline import SimpleRAGPipeline
++
++    text = "Standard shipping takes longer, while express shipping takes 1 business day."
++    result = SimpleRAGPipeline(FAQStore(text)).ask("How long does standard shipping take?")
++
++    assert "could not find enough information" in result["answer"].lower()
++    assert "Source:" not in result["answer"]
++
++
++def test_shipping_duration_scope_supports_bilingual_service_labels():
++    from src.rag_pipeline import SimpleRAGPipeline
++
++    text = "加急配送通常需要1个工作日。标准配送通常需要4到6个工作日。"
++    result = SimpleRAGPipeline(FAQStore(text)).ask("标准配送和加急配送分别需要多久？")
++
++    assert result["answer"] == (
++        "标准配送通常需要4到6个工作日。 加急配送通常需要1个工作日。 Source: faq.md."
++    )
++
++
+ def test_english_faq_returns_answer_content_without_question_marker():
+     from src.rag_pipeline import SimpleRAGPipeline
+ 

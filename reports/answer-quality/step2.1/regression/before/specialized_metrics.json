@@ -1,0 +1,60 @@
+{
+  "fixed_evidence": {
+    "statuses": {
+      "PASS": 6,
+      "FAIL": 2
+    },
+    "required_facts": {
+      "matched": 9,
+      "total": 10,
+      "pending": 0
+    },
+    "irrelevant_claims": {
+      "count": 1,
+      "classified": 10,
+      "pending": 0
+    },
+    "evidence_support": {
+      "supported": 10,
+      "total_claims": 10,
+      "pending": 0
+    },
+    "condition_groups": {
+      "matched": 9,
+      "total": 10,
+      "pending": 0
+    },
+    "refusals": 1,
+    "correct_refusals": 1,
+    "error_rows": 0
+  },
+  "local_e2e": {
+    "statuses": {
+      "PASS": 6,
+      "FAIL": 2
+    },
+    "required_facts": {
+      "matched": 9,
+      "total": 10,
+      "pending": 0
+    },
+    "irrelevant_claims": {
+      "count": 1,
+      "classified": 10,
+      "pending": 0
+    },
+    "evidence_support": {
+      "supported": 10,
+      "total_claims": 10,
+      "pending": 0
+    },
+    "condition_groups": {
+      "matched": 9,
+      "total": 10,
+      "pending": 0
+    },
+    "refusals": 1,
+    "correct_refusals": 1,
+    "error_rows": 0
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "commit": "1385fc68c857641cf1f32796d703269fbea9f926",
+  "warranty_corpus_commit": "9513f01103841eb848de7a89bcb0f34546ec17c5",
+  "settings": {"backend": "local", "chunk_size": 500, "overlap": 100, "top_k": 3},
+  "text_fixtures": {
+    "conditions": {
+      "access_policy.md": "Remote access requires company VPN. Remote access also requires multi-factor authentication. Password resets require identity verification."
+    },
+    "bilingual_access": {
+      "access_policy.md": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials."
+    }
+  },
+  "facts": {
+    "one_year": {"subject": "most electronic products", "action": "include limited warranty", "value": "one year", "conditions": ["from date of purchase"], "aliases": ["Most electronic products include a one-year limited warranty from the date of purchase."]},
+    "two_year": {"subject": "electronic products", "action": "company provides warranty", "value": "two years", "conditions": [], "aliases": ["The company provides a two-year warranty for electronic products."]},
+    "standard": {"subject": "standard shipping", "action": "usually takes", "value": "3 to 5 business days", "conditions": [], "aliases": ["Standard shipping usually takes 3 to 5 business days."]},
+    "express": {"subject": "express shipping", "action": "usually takes", "value": "1 to 2 business days", "conditions": [], "aliases": ["Express shipping usually takes 1 to 2 business days."]},
+    "vpn": {"subject": "remote access", "action": "requires", "value": "company VPN", "conditions": ["mandatory"], "aliases": ["Remote access requires company VPN."]},
+    "mfa": {"subject": "remote access", "action": "requires", "value": "multi-factor authentication", "conditions": ["mandatory"], "aliases": ["Remote access also requires multi-factor authentication."]},
+    "employee": {"subject": "employees", "action": "may access company systems remotely", "value": "conditional permission", "conditions": ["company VPN", "multi-factor authentication", "both required"], "aliases": ["Remote access is allowed for employees who use company VPN and multi-factor authentication.", "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。"]},
+    "contractor": {"subject": "contractors", "action": "access company systems remotely", "value": "prohibited", "conditions": ["contractor scope"], "aliases": ["Remote access is not allowed for contractors.", "外包人员不得远程访问公司系统。"]},
+    "defect_cover": {"subject": "warranty", "action": "covers", "value": "manufacturing defects", "conditions": [], "aliases": ["The warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear."]},
+    "payout": {"subject": "company", "action": "may repair, replace, or issue store credit", "value": "claim remedy", "conditions": ["claim approved"], "aliases": ["If the warranty claim is approved, the company may repair the product, replace the product, or provide store credit."]},
+    "claim_review": {"subject": "warranty claims", "action": "usually reviewed", "value": "within 7 business days", "conditions": [], "aliases": ["Warranty claims are usually reviewed within 7 business days."]},
+    "payment": {"subject": "company", "action": "accepts", "value": "credit cards, debit cards, PayPal and selected digital wallets", "conditions": [], "aliases": ["The company accepts credit cards, debit cards, PayPal, and selected digital wallets."]},
+    "free_shipping": {"subject": "orders above $50", "action": "qualify for", "value": "free standard shipping", "conditions": [], "aliases": ["Orders above $50 qualify for free standard shipping."]},
+    "shipping_delays": {"subject": "shipping", "action": "may be delayed", "value": "holidays, weather or volume", "conditions": [], "aliases": ["Shipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume."]},
+    "tracking": {"subject": "customers", "action": "can track their order", "value": "tracking link by email", "conditions": ["after the order is shipped"], "aliases": ["Customers can track their order using the tracking link sent by email after the order is shipped."]},
+    "reset": {"subject": "password resets", "action": "require", "value": "identity verification", "conditions": [], "aliases": ["Password resets require identity verification."]},
+    "credentials": {"subject": "employees", "action": "share API credentials", "value": "prohibited", "conditions": [], "aliases": ["Employees must not share API credentials."]},
+    "returns": {"subject": "customers", "action": "can return most products", "value": "within 30 days", "conditions": ["after delivery"], "aliases": ["Customers can return most products within 30 days of delivery."]}
+  },
+  "cases": [
+    {"id":"AQ-01","question":"How long is the limited warranty for most electronic products?","corpus":"legacy","fixed":["warranty_policy.md_chunk_0","return_policy.md_chunk_0"],"required":["one_year"],"allowed":["defect_cover"],"irrelevant":["payout","claim_review","payment","returns"],"required_conditions":["one_year"],"expected":"answered"},
+    {"id":"AQ-02","question":"Does the company provide a two-year warranty?","corpus":"synthetic_warranty","fixed":["warranty_policy.md_chunk_0","payment_policy.md_chunk_0","return_policy.md_chunk_1"],"required":["two_year"],"allowed":[],"irrelevant":["payment","payout","claim_review","returns"],"required_conditions":["two_year"],"expected":"answered"},
+    {"id":"AQ-03","question":"How long does standard shipping usually take?","corpus":"legacy","fixed":["shipping_policy.md_chunk_0"],"required":["standard"],"allowed":[],"irrelevant":["express","free_shipping","shipping_delays","tracking","payment"],"required_conditions":["standard"],"expected":"answered"},
+    {"id":"AQ-04","question":"How long do standard shipping and express shipping take, respectively?","corpus":"legacy","fixed":["shipping_policy.md_chunk_0"],"required":["standard","express"],"allowed":[],"irrelevant":["free_shipping","shipping_delays","tracking","payment"],"required_conditions":["standard","express"],"expected":"answered"},
+    {"id":"AQ-05","question":"What is required for remote access?","corpus":"conditions","fixed":["access_policy.md_chunk_0"],"required":["vpn","mfa"],"allowed":[],"irrelevant":["reset","credentials"],"required_conditions":["vpn","mfa"],"expected":"answered"},
+    {"id":"AQ-06","question":"员工可以远程访问公司系统吗？","corpus":"bilingual_access","fixed":["access_policy.md_chunk_0"],"required":["employee"],"allowed":[],"irrelevant":["contractor","credentials"],"required_conditions":["employee"],"expected":"answered"},
+    {"id":"AQ-07","question":"What security requirements apply to remote access?","corpus":"bilingual_access","fixed":["access_policy.md_chunk_0"],"required":["employee","contractor"],"allowed":[],"irrelevant":["credentials","reset"],"required_conditions":["employee","contractor"],"expected":"answered"},
+    {"id":"AQ-08","question":"Does the company provide a two-year warranty?","corpus":"legacy","fixed":["warranty_policy.md_chunk_0"],"required":[],"allowed":["one_year"],"irrelevant":["payment","payout","claim_review","returns"],"required_conditions":[],"expected":"refused_without_citation"}
+  ]
+}

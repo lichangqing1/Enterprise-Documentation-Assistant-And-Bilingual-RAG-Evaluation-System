@@ -1,0 +1,510 @@
+{
+  "original_baseline_sha": "1385fc68c857641cf1f32796d703269fbea9f926",
+  "step2_diff_sha256": "21f0ca20c5c8d3fe4968200f5060e2a4ec4ca5a97473c8d7d725bc455144b3cc",
+  "python": "3.11.15",
+  "probe_input_sha256": "097a853f678a5b26e8d4d7e95669fa0e7e2ff707ba6851f06da62480b48c5d1b",
+  "step2_1_file_hashes": {
+    "src/rag_pipeline.py": "fc4dda10b6b58026a8244753d2184489f10a3867b8e896c11a939de5ee5f45c9",
+    "tests/test_rag_pipeline.py": "5ae4904d714184191886bd0155f577b670bda680dc149c95dacd745a4cebc99c",
+    "tests/test_grounded_llm.py": "0b51a981e19e2182837a656adf4f5de414fa47027f73276df897f6ffdca9511f"
+  },
+  "incremental_diff_sha256": "d801de917d5742eed073560b5eae511ef98ab72cfada634ff2ae21cb22fc7090",
+  "historical_controls_match": true,
+  "runs": {
+    "original_baseline": {
+      "exit": 0,
+      "results": [
+        {
+          "id": "AQ-R01",
+          "question": "When does standard shipping tracking expire?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping tracking expires after 30 days. Standard shipping takes 3 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Standard shipping tracking expires after 30 days. Source: delivery.md.",
+          "actual": "Standard shipping tracking expires after 30 days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R02",
+          "question": "How long do express shipping and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R03",
+          "question": "How long does economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R04",
+          "question": "How long does standard shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping tracking expires after 30 days. Standard shipping takes 3 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Standard shipping takes 3 business days. Source: delivery.md.",
+          "actual": "Standard shipping tracking expires after 30 days. Standard shipping takes 3 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R05",
+          "question": "How long do express and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R06",
+          "question": "标准配送和次日配送分别需要多久？",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。 Source: delivery.md.",
+          "actual": "次日配送通常需要1个工作日。 Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R07",
+          "question": "How long do express shipping and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping tracking expires after 30 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved duration for a requested shipping service.",
+          "actual": "Express shipping takes 1 business day. Economy shipping tracking expires after 30 days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R08",
+          "question": "When does standard shipping tracking expire?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping takes 3 business days. Express shipping tracking expires after 15 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved sentence sufficiently supports the question.",
+          "actual": "Express shipping tracking expires after 15 days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R09",
+          "question": "How long do express shipping and economy shipping tracking take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping tracking expires after 30 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: could not identify every requested shipping service.",
+          "actual": "Economy shipping tracking expires after 30 days. Express shipping takes 1 business day. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        }
+      ]
+    },
+    "step2_before": {
+      "exit": 0,
+      "results": [
+        {
+          "id": "AQ-R01",
+          "question": "When does standard shipping tracking expire?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping tracking expires after 30 days. Standard shipping takes 3 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Standard shipping tracking expires after 30 days. Source: delivery.md.",
+          "actual": "Standard shipping takes 3 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R02",
+          "question": "How long do express shipping and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Express shipping takes 1 business day. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R03",
+          "question": "How long does economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R04",
+          "question": "How long does standard shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping tracking expires after 30 days. Standard shipping takes 3 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Standard shipping takes 3 business days. Source: delivery.md.",
+          "actual": "Standard shipping takes 3 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R05",
+          "question": "How long do express and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R06",
+          "question": "标准配送和次日配送分别需要多久？",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。 Source: delivery.md.",
+          "actual": "标准配送通常需要3个工作日。 Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R07",
+          "question": "How long do express shipping and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping tracking expires after 30 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved duration for a requested shipping service.",
+          "actual": "Express shipping takes 1 business day. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R08",
+          "question": "When does standard shipping tracking expire?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping takes 3 business days. Express shipping tracking expires after 15 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved sentence sufficiently supports the question.",
+          "actual": "Standard shipping takes 3 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "id": "AQ-R09",
+          "question": "How long do express shipping and economy shipping tracking take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping tracking expires after 30 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: could not identify every requested shipping service.",
+          "actual": "Express shipping takes 1 business day. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "FAIL"
+        }
+      ]
+    },
+    "step2_1_after": {
+      "exit": 0,
+      "results": [
+        {
+          "id": "AQ-R01",
+          "question": "When does standard shipping tracking expire?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping tracking expires after 30 days. Standard shipping takes 3 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Standard shipping tracking expires after 30 days. Source: delivery.md.",
+          "actual": "Standard shipping tracking expires after 30 days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R02",
+          "question": "How long do express shipping and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R03",
+          "question": "How long does economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R04",
+          "question": "How long does standard shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping tracking expires after 30 days. Standard shipping takes 3 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Standard shipping takes 3 business days. Source: delivery.md.",
+          "actual": "Standard shipping takes 3 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R05",
+          "question": "How long do express and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "actual": "Express shipping takes 1 business day. Economy shipping takes 7 business days. Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R06",
+          "question": "标准配送和次日配送分别需要多久？",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。 Source: delivery.md.",
+          "actual": "标准配送通常需要3个工作日。 次日配送通常需要1个工作日。 Source: delivery.md.",
+          "refused": false,
+          "citations": [
+            "delivery.md"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R07",
+          "question": "How long do express shipping and economy shipping take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping tracking expires after 30 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved duration for a requested shipping service.",
+          "actual": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved duration for a requested shipping service.",
+          "refused": true,
+          "citations": [],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R08",
+          "question": "When does standard shipping tracking expire?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Standard shipping takes 3 business days. Express shipping tracking expires after 15 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved sentence sufficiently supports the question.",
+          "actual": "I could not find enough information in the provided documents to answer this safely. Reason: no retrieved sentence sufficiently supports the question.",
+          "refused": true,
+          "citations": [],
+          "status": "PASS"
+        },
+        {
+          "id": "AQ-R09",
+          "question": "How long do express shipping and economy shipping tracking take?",
+          "chunks": [
+            {
+              "source": "delivery.md",
+              "text": "Express shipping takes 1 business day. Economy shipping tracking expires after 30 days.",
+              "similarity_score": 0.95
+            }
+          ],
+          "expected": "I could not find enough information in the provided documents to answer this safely. Reason: could not identify every requested shipping service.",
+          "actual": "I could not find enough information in the provided documents to answer this safely. Reason: could not identify every requested shipping service.",
+          "refused": true,
+          "citations": [],
+          "status": "PASS"
+        }
+      ]
+    }
+  }
+}

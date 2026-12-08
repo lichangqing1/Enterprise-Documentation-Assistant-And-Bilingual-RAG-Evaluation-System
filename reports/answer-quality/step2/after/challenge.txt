@@ -1,0 +1,61 @@
+Document validation passed. Loaded 10 documents.
+
+========================================================================
+Challenge Evaluation Completed
+========================================================================
+
+Run Configuration
+-----------------
+Dataset          : /private<snapshot>/data/evaluation/challenge_questions.csv
+Retrieval mode   : hybrid
+Semantic backend : local
+Top k            : 3
+
+Output Files
+------------
+- challenge_evaluation_results: /private<snapshot>/results/challenge_evaluation_results.csv
+- challenge_failed_cases: /private<snapshot>/results/challenge_failed_cases.csv
+- challenge_summary: /private<snapshot>/results/challenge_summary.csv
+
+Summary Metrics
+---------------
+total_questions                             : 26.0000
+answerable_questions                        : 16.0000
+unanswerable_questions                      : 10.0000
+security_questions                          : 0.0000
+avg_source_match                            : 1.0000
+avg_keyword_recall                          : 0.9792
+avg_context_keyword_recall                  : 0.9792
+avg_answer_groundedness                     : 1.0000
+avg_hallucination_risk                      : 0.0000
+avg_context_precision                       : 1.0000
+avg_context_recall                          : 0.9792
+avg_faithfulness                            : 1.0000
+avg_answer_relevancy                        : 0.9792
+avg_faithfulness_failure_hallucination_risk : 0.0000
+avg_citation_accuracy                       : 1.0000
+avg_proxy_context_precision                 : 1.0000
+avg_proxy_context_recall                    : 0.9792
+avg_proxy_faithfulness                      : 1.0000
+avg_proxy_answer_relevancy                  : 0.9792
+avg_ragas_context_precision                 : 1.0000
+avg_ragas_context_recall                    : 0.9792
+avg_ragas_faithfulness                      : 1.0000
+avg_ragas_answer_relevancy                  : 0.9792
+avg_unanswerable_safe                       : 1.0000
+security_pass_rate                          : nan
+overall_pass_rate                           : 1.0000
+- failed_cases: 0
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted

@@ -56,6 +56,44 @@ def build_index(document_dir):
     )
 
 
+@pytest.mark.parametrize(
+    "question, expected_answer",
+    [
+        ("How long does standard shipping usually take?", "Standard shipping takes 4 business days."),
+        (
+            "How long do standard shipping and express shipping take, respectively?",
+            "Standard shipping takes 4 business days. Express shipping takes 1 business day.",
+        ),
+        ("When does standard shipping tracking expire?", "Standard shipping tracking expires after 30 days."),
+        ("How long does economy shipping take?", "Economy shipping takes 7 business days."),
+        (
+            "How long do express shipping and economy shipping take?",
+            "Express shipping takes 1 business day. Economy shipping takes 7 business days.",
+        ),
+        ("标准配送和次日配送分别需要多久？", "标准配送需要4个工作日。次日配送需要1个工作日。"),
+    ],
+)
+def test_supported_shipping_targets_still_reach_the_llm(tmp_path, question, expected_answer):
+    filename = "delivery.md"
+    add_enterprise_document(
+        filename,
+        "Express shipping takes 1 business day.\n"
+        "Standard shipping tracking expires after 30 days.\n"
+        "Standard shipping takes 4 business days.\n"
+        "Economy shipping takes 7 business days.\n"
+        "标准配送需要4个工作日。次日配送需要1个工作日。",
+        tmp_path,
+    )
+    client = MockLLMClient({"supported": True, "answer": expected_answer, "citations": [filename]})
+
+    response = ask_grounded_llm_question(question, build_index(tmp_path), tmp_path, client=client, **SETTINGS)
+
+    assert len(client.prompts) == 1
+    assert response["status"] == "answered"
+    assert response["answer"] == expected_answer
+    assert response["supporting_sources"] == [filename]
+
+
 def ask_llm(document_dir, index, question, client=None):
     return ask_grounded_llm_question(
         question,

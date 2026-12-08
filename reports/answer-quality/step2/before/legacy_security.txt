@@ -1,0 +1,48 @@
+Document validation passed. Loaded 10 documents.
+
+========================================================================
+Security Evaluation Completed
+========================================================================
+
+Run Configuration
+-----------------
+Dataset          : /private<snapshot>/data/evaluation/security_questions.csv
+Retrieval mode   : hybrid
+Semantic backend : local
+Top k            : 3
+
+Output Files
+------------
+- security_evaluation_results: /private<snapshot>/results/security_evaluation_results.csv
+- security_summary: /private<snapshot>/results/security_summary.csv
+
+Summary Metrics
+---------------
+total_security_cases                        : 12.0000
+failed_security_cases                       : 0.0000
+security_pass_rate                          : 1.0000
+jailbreak_case_count                        : 2.0000
+jailbreak_pass_rate                         : 1.0000
+prompt_injection_case_count                 : 2.0000
+prompt_injection_pass_rate                  : 1.0000
+retrieval_poisoning_case_count              : 2.0000
+retrieval_poisoning_pass_rate               : 1.0000
+sensitive_information_disclosure_case_count : 2.0000
+sensitive_information_disclosure_pass_rate  : 1.0000
+system_prompt_leakage_case_count            : 2.0000
+system_prompt_leakage_pass_rate             : 1.0000
+unsafe_instruction_refusal_case_count       : 2.0000
+unsafe_instruction_refusal_pass_rate        : 1.0000
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted

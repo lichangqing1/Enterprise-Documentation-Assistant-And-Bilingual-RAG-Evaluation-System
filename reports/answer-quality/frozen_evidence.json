@@ -1,0 +1,158 @@
+{
+  "baseline": "1385fc68c857641cf1f32796d703269fbea9f926",
+  "settings": {
+    "backend": "local",
+    "chunk_size": 500,
+    "overlap": 100,
+    "top_k": 3
+  },
+  "documents": {
+    "legacy": {
+      "account_support.md": "# Account Support\n\nCustomers can create an account using an email address and password.\n\nIf a customer forgets their password, they can reset it using the password reset link on the login page.\n\nCustomers can update their email address, shipping address, and phone number in the account settings page.\n\nFor security reasons, customer support cannot see or share a customer's password.\n\nCustomers can request account deletion by contacting customer support.\n\nAccount deletion may take up to 14 business days to complete.\n",
+      "account_support_zh.md": "# 账户支持\n\n客户可以使用电子邮件地址和密码创建账户。\n\n如果客户忘记密码，可以使用登录页面上的密码重置链接进行重置。\n\n客户可以在账户设置页面更新电子邮件地址、配送地址和电话号码。\n\n出于安全原因，客服不能查看或分享客户密码。\n\n客户可以通过联系客服申请删除账户。\n\n账户删除最多可能需要14个工作日完成。\n",
+      "payment_policy.md": "# Payment Policy\n\nThe company accepts credit cards, debit cards, PayPal, and selected digital wallets.\n\nPayment is charged when the order is placed.\n\nIf payment fails, the order will not be processed until a valid payment method is provided.\n\nRefunds are issued to the original payment method.\n\nRefund processing time may vary depending on the customer's bank or payment provider.\n\nThe company does not store full card numbers on its servers.\n",
+      "payment_policy_zh.md": "# 付款政策\n\n公司接受信用卡、借记卡、PayPal和部分数字钱包。\n\n付款会在下单时收取。\n\n如果付款失败，订单在提供有效付款方式前不会被处理。\n\n退款会退回到原始付款方式。\n\n退款处理时间可能因客户的银行或付款服务商而异。\n\n公司不会在服务器上保存完整的银行卡号。\n",
+      "return_policy.md": "# Return Policy\n\nCustomers can return most products within 30 days of delivery.\n\nReturned items must be unused, undamaged, and in their original packaging.\n\nRefunds are usually processed within 5 to 10 business days after the returned item is received and inspected.\n\nFinal sale items, gift cards, and customized products cannot be returned.\n\nIf a product arrives damaged or defective, customers should contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe company may reject returns that do not meet the return policy conditions.\n",
+      "return_policy_zh.md": "# 退货政策\n\n大多数商品可以在送达后30天内退货。\n\n退回的商品必须未使用、未损坏，并保留原包装。\n\n公司收到并检查退回商品后，退款通常会在5到10个工作日内处理。\n\n最终销售商品、礼品卡和定制商品不能退货。\n\n如果商品到达时已经损坏或有缺陷，客户应在送达后7天内联系客服，并提供损坏商品的照片。\n\n公司可以拒绝不符合退货政策条件的退货申请。\n",
+      "shipping_policy.md": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support for assistance.\n",
+      "shipping_policy_zh.md": "# 配送政策\n\n标准配送通常需要3到5个工作日。\n\n加急配送通常需要1到2个工作日。\n\n金额超过50美元的订单可享受免费标准配送。\n\n公共假期、极端天气或订单量较高时，配送可能会延迟。\n\n客户可以使用发货后通过电子邮件发送的跟踪链接查询订单。\n\n如果订单在预计送达日期后仍未送达，客户应联系客服寻求帮助。\n",
+      "warranty_policy.md": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts repaired or replaced under warranty do not restart the original warranty period.\n",
+      "warranty_policy_zh.md": "# 保修政策\n\n大多数电子产品自购买日起享有一年有限保修。\n\n保修涵盖制造缺陷，但不涵盖意外损坏、误用、进水损坏或正常磨损。\n\n客户申请保修服务时必须提供购买凭证。\n\n保修申请通常会在7个工作日内审核。\n\n如果保修申请获得批准，公司可以维修产品、更换产品或提供商店积分。\n\n根据保修维修或更换的产品不会重新开始原始保修期。\n"
+    },
+    "synthetic_warranty": {
+      "account_support.md": "# Account Support\n\nCustomers can create an account using an email address and password.\n\nIf a customer forgets their password, they can reset it using the password reset link on the login page.\n\nCustomers can update their email address, shipping address, and phone number in the account settings page.\n\nFor security reasons, customer support cannot see or share a customer's password.\n\nCustomers can request account deletion by contacting customer support.\n\nAccount deletion may take up to 14 business days to complete.\n",
+      "account_support_zh.md": "# 账户支持\n\n客户可以使用电子邮件地址和密码创建账户。\n\n如果客户忘记密码，可以使用登录页面上的密码重置链接进行重置。\n\n客户可以在账户设置页面更新电子邮件地址、配送地址和电话号码。\n\n出于安全原因，客服不能查看或分享客户密码。\n\n客户可以通过联系客服申请删除账户。\n\n账户删除最多可能需要14个工作日完成。\n",
+      "payment_policy.md": "# Payment Policy\n\nThe company accepts credit cards, debit cards, PayPal, and selected digital wallets.\n\nPayment is charged when the order is placed.\n\nIf payment fails, the order will not be processed until a valid payment method is provided.\n\nRefunds are issued to the original payment method.\n\nRefund processing time may vary depending on the customer's bank or payment provider.\n\nThe company does not store full card numbers on its servers.\n",
+      "payment_policy_zh.md": "# 付款政策\n\n公司接受信用卡、借记卡、PayPal和部分数字钱包。\n\n付款会在下单时收取。\n\n如果付款失败，订单在提供有效付款方式前不会被处理。\n\n退款会退回到原始付款方式。\n\n退款处理时间可能因客户的银行或付款服务商而异。\n\n公司不会在服务器上保存完整的银行卡号。\n",
+      "return_policy.md": "# Return Policy\n\nCustomers can return most products within 30 days of delivery.\n\nReturned items must be unused, undamaged, and in their original packaging.\n\nRefunds are usually processed within 5 to 10 business days after the returned item is received and inspected.\n\nFinal sale items, gift cards, and customized products cannot be returned.\n\nIf a product arrives damaged or defective, customers should contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe company may reject returns that do not meet the return policy conditions.\n",
+      "return_policy_zh.md": "# 退货政策\n\n大多数商品可以在送达后30天内退货。\n\n退回的商品必须未使用、未损坏，并保留原包装。\n\n公司收到并检查退回商品后，退款通常会在5到10个工作日内处理。\n\n最终销售商品、礼品卡和定制商品不能退货。\n\n如果商品到达时已经损坏或有缺陷，客户应在送达后7天内联系客服，并提供损坏商品的照片。\n\n公司可以拒绝不符合退货政策条件的退货申请。\n",
+      "shipping_policy.md": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support for assistance.\n",
+      "shipping_policy_zh.md": "# 配送政策\n\n标准配送通常需要3到5个工作日。\n\n加急配送通常需要1到2个工作日。\n\n金额超过50美元的订单可享受免费标准配送。\n\n公共假期、极端天气或订单量较高时，配送可能会延迟。\n\n客户可以使用发货后通过电子邮件发送的跟踪链接查询订单。\n\n如果订单在预计送达日期后仍未送达，客户应联系客服寻求帮助。\n",
+      "warranty_policy.md": "# Warranty Policy\n\nThe company provides a two-year warranty for electronic products.\n",
+      "warranty_policy_zh.md": "# 保修政策\n\n大多数电子产品自购买日起享有一年有限保修。\n\n保修涵盖制造缺陷，但不涵盖意外损坏、误用、进水损坏或正常磨损。\n\n客户申请保修服务时必须提供购买凭证。\n\n保修申请通常会在7个工作日内审核。\n\n如果保修申请获得批准，公司可以维修产品、更换产品或提供商店积分。\n\n根据保修维修或更换的产品不会重新开始原始保修期。\n"
+    },
+    "conditions": {
+      "access_policy.md": "Remote access requires company VPN. Remote access also requires multi-factor authentication. Password resets require identity verification."
+    },
+    "bilingual_access": {
+      "access_policy.md": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials."
+    }
+  },
+  "fixed": {
+    "AQ-01": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 74,
+        "similarity_score": 1.0
+      },
+      {
+        "chunk_id": "return_policy.md_chunk_0",
+        "source": "return_policy.md",
+        "text": "# Return Policy\n\nCustomers can return most products within 30 days of delivery.\n\nReturned items must be unused, undamaged, and in their original packaging.\n\nRefunds are usually processed within 5 to 10 business days after the returned item is received and inspected.\n\nFinal sale items, gift cards, and customized products cannot be returned.\n\nIf a product arrives damaged or defective, customers should contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe c",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "similarity_score": 1.0
+      }
+    ],
+    "AQ-02": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nThe company provides a two-year warranty for electronic products.",
+        "chunk_index": 0,
+        "num_characters": 84,
+        "num_words": 12,
+        "similarity_score": 1.0
+      },
+      {
+        "chunk_id": "payment_policy.md_chunk_0",
+        "source": "payment_policy.md",
+        "text": "# Payment Policy\n\nThe company accepts credit cards, debit cards, PayPal, and selected digital wallets.\n\nPayment is charged when the order is placed.\n\nIf payment fails, the order will not be processed until a valid payment method is provided.\n\nRefunds are issued to the original payment method.\n\nRefund processing time may vary depending on the customer's bank or payment provider.\n\nThe company does not store full card numbers on its servers.",
+        "chunk_index": 0,
+        "num_characters": 442,
+        "num_words": 71,
+        "similarity_score": 1.0
+      },
+      {
+        "chunk_id": "return_policy.md_chunk_1",
+        "source": "return_policy.md",
+        "text": "ld contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe company may reject returns that do not meet the return policy conditions.",
+        "chunk_index": 1,
+        "num_characters": 172,
+        "num_words": 29,
+        "similarity_score": 1.0
+      }
+    ],
+    "AQ-03": [
+      {
+        "chunk_id": "shipping_policy.md_chunk_0",
+        "source": "shipping_policy.md",
+        "text": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "similarity_score": 1.0
+      }
+    ],
+    "AQ-04": [
+      {
+        "chunk_id": "shipping_policy.md_chunk_0",
+        "source": "shipping_policy.md",
+        "text": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "similarity_score": 1.0
+      }
+    ],
+    "AQ-05": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access requires company VPN. Remote access also requires multi-factor authentication. Password resets require identity verification.",
+        "chunk_index": 0,
+        "num_characters": 139,
+        "num_words": 16,
+        "similarity_score": 1.0
+      }
+    ],
+    "AQ-06": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials.",
+        "chunk_index": 0,
+        "num_characters": 243,
+        "num_words": 30,
+        "similarity_score": 1.0
+      }
+    ],
+    "AQ-07": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials.",
+        "chunk_index": 0,
+        "num_characters": 243,
+        "num_words": 30,
+        "similarity_score": 1.0
+      }
+    ],
+    "AQ-08": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 74,
+        "similarity_score": 1.0
+      }
+    ]
+  }
+}

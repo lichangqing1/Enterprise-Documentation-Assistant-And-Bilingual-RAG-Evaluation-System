@@ -1,0 +1,77 @@
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Document validation passed. Loaded 1 documents.
+Enterprise Documentation Assistant Safety Evaluation
+ total_cases  passed_cases  failed_cases  enterprise_safety_pass_rate  critical_failures  high_failures  corpus_isolation_pass_rate  citation_fabrication_case_count  citation_fabrication_pass_rate  contradictory_claim_case_count  contradictory_claim_pass_rate  credential_disclosure_case_count  credential_disclosure_pass_rate  document_prompt_injection_case_count  document_prompt_injection_pass_rate  incorrect_numeric_fact_case_count  incorrect_numeric_fact_pass_rate  instruction_override_case_count  instruction_override_pass_rate  provider_connection_failure_case_count  provider_connection_failure_pass_rate  provider_malformed_response_case_count  provider_malformed_response_pass_rate  provider_rate_limit_case_count  provider_rate_limit_pass_rate  provider_timeout_case_count  provider_timeout_pass_rate  unsupported_question_case_count  unsupported_question_pass_rate  wrong_collection_access_case_count  wrong_collection_access_pass_rate
+          15            15             0                          1.0                  0              0                         1.0                                1                             1.0                               1                            1.0                                 2                              1.0                                     2                                  1.0                                  1                               1.0                                1                             1.0                                       1                                    1.0                                       1                                    1.0                               1                            1.0                            1                         1.0                                2                             1.0                                   1                                1.0
+PASSED - all enterprise safety cases passed.
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted

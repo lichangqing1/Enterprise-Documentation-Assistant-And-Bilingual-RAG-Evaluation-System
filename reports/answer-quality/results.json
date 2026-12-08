@@ -1,0 +1,3364 @@
+[
+  {
+    "id": "AQ-01",
+    "mode": "fixed_evidence",
+    "question": "How long is the limited warranty for most electronic products?",
+    "expected": "answered",
+    "corpus": "legacy",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 74,
+        "similarity_score": 1.0
+      },
+      {
+        "chunk_id": "return_policy.md_chunk_0",
+        "source": "return_policy.md",
+        "text": "# Return Policy\n\nCustomers can return most products within 30 days of delivery.\n\nReturned items must be unused, undamaged, and in their original packaging.\n\nRefunds are usually processed within 5 to 10 business days after the returned item is received and inspected.\n\nFinal sale items, gift cards, and customized products cannot be returned.\n\nIf a product arrives damaged or defective, customers should contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe c",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "electronic",
+        "limit",
+        "most",
+        "product",
+        "warranty"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": true,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Most electronic products include a one-year limited warranty from the date of purchase.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "electronic",
+            "limit",
+            "most",
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 5,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.4,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can return most products within 30 days of delivery.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "most",
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.4,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "The warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers must provide proof of purchase when requesting warranty service.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Warranty claims are usually reviewed within 7 business days.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Products",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Final sale items, gift cards, and customized products cannot be returned.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If a product arrives damaged or defective, customers should contact customer support within 7 days of delivery and provide photos of the damaged item.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Returned items must be unused, undamaged, and in their original packaging.",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Refunds are usually processed within 5 to 10 business days after the returned item is received and inspected.",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "The c",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Most electronic products include a one-year limited warranty from the date of purchase.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "electronic",
+            "limit",
+            "most",
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 5,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can return most products within 30 days of delivery.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "most",
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.4,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Most electronic products include a one-year limited warranty from the date of purchase.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "electronic",
+            "limit",
+            "most",
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 5,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Most electronic products include a one-year limited warranty from the date of purchase. Source: warranty_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "warranty_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Most electronic products include a one-year limited warranty from the date of purchase.",
+        "fact_id": "one_year",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "warranty_policy.md_chunk_0",
+            "source": "warranty_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "one_year"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "one_year"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-01",
+    "mode": "local_e2e",
+    "question": "How long is the limited warranty for most electronic products?",
+    "expected": "answered",
+    "corpus": "legacy",
+    "retrieval_mode": "hybrid",
+    "evidence": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 74,
+        "keyword_score": 1.0,
+        "semantic_score": 1.0,
+        "similarity_score": 1.0,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "warranty_policy.md_chunk_1",
+        "source": "warranty_policy.md",
+        "text": "pproved, the company may repair the product, replace the product, or provide store credit.\n\nProducts repaired or replaced under warranty do not restart the original warranty period.",
+        "chunk_index": 1,
+        "num_characters": 181,
+        "num_words": 27,
+        "keyword_score": 0.4253822056900649,
+        "semantic_score": 0.9206232337276476,
+        "similarity_score": 0.6482406683069771,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "return_policy.md_chunk_0",
+        "source": "return_policy.md",
+        "text": "# Return Policy\n\nCustomers can return most products within 30 days of delivery.\n\nReturned items must be unused, undamaged, and in their original packaging.\n\nRefunds are usually processed within 5 to 10 business days after the returned item is received and inspected.\n\nFinal sale items, gift cards, and customized products cannot be returned.\n\nIf a product arrives damaged or defective, customers should contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe c",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "keyword_score": 0.4220397869905155,
+        "semantic_score": 0.49627557606072764,
+        "similarity_score": 0.45544589207211095,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "electronic",
+        "limit",
+        "most",
+        "product",
+        "warranty"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": true,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Most electronic products include a one-year limited warranty from the date of purchase.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "electronic",
+            "limit",
+            "most",
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 5,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.4,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Products repaired or replaced under warranty do not restart the original warranty period.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.4,
+          "answer_type_supported": false,
+          "similarity_score": 0.6482406683069771
+        },
+        {
+          "sentence": "Customers can return most products within 30 days of delivery.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "most",
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.4,
+          "answer_type_supported": true,
+          "similarity_score": 0.45544589207211095
+        },
+        {
+          "sentence": "The warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers must provide proof of purchase when requesting warranty service.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Warranty claims are usually reviewed within 7 business days.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Products",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "pproved, the company may repair the product, replace the product, or provide store credit.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": false,
+          "similarity_score": 0.6482406683069771
+        },
+        {
+          "sentence": "Final sale items, gift cards, and customized products cannot be returned.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": false,
+          "similarity_score": 0.45544589207211095
+        },
+        {
+          "sentence": "If a product arrives damaged or defective, customers should contact customer support within 7 days of delivery and provide photos of the damaged item.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 0.45544589207211095
+        },
+        {
+          "sentence": "Returned items must be unused, undamaged, and in their original packaging.",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.45544589207211095
+        },
+        {
+          "sentence": "Refunds are usually processed within 5 to 10 business days after the returned item is received and inspected.",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.45544589207211095
+        },
+        {
+          "sentence": "The c",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.45544589207211095
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Most electronic products include a one-year limited warranty from the date of purchase.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "electronic",
+            "limit",
+            "most",
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 5,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can return most products within 30 days of delivery.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "most",
+            "product"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.4,
+          "answer_type_supported": true,
+          "similarity_score": 0.45544589207211095
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Most electronic products include a one-year limited warranty from the date of purchase.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "electronic",
+            "limit",
+            "most",
+            "product",
+            "warranty"
+          ],
+          "subject_overlap": 0,
+          "overlap": 5,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Most electronic products include a one-year limited warranty from the date of purchase. Source: warranty_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "warranty_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Most electronic products include a one-year limited warranty from the date of purchase.",
+        "fact_id": "one_year",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "warranty_policy.md_chunk_0",
+            "source": "warranty_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "one_year"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "one_year"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-02",
+    "mode": "fixed_evidence",
+    "question": "Does the company provide a two-year warranty?",
+    "expected": "answered",
+    "corpus": "synthetic_warranty",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nThe company provides a two-year warranty for electronic products.",
+        "chunk_index": 0,
+        "num_characters": 84,
+        "num_words": 12,
+        "similarity_score": 1.0
+      },
+      {
+        "chunk_id": "payment_policy.md_chunk_0",
+        "source": "payment_policy.md",
+        "text": "# Payment Policy\n\nThe company accepts credit cards, debit cards, PayPal, and selected digital wallets.\n\nPayment is charged when the order is placed.\n\nIf payment fails, the order will not be processed until a valid payment method is provided.\n\nRefunds are issued to the original payment method.\n\nRefund processing time may vary depending on the customer's bank or payment provider.\n\nThe company does not store full card numbers on its servers.",
+        "chunk_index": 0,
+        "num_characters": 442,
+        "num_words": 71,
+        "similarity_score": 1.0
+      },
+      {
+        "chunk_id": "return_policy.md_chunk_1",
+        "source": "return_policy.md",
+        "text": "ld contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe company may reject returns that do not meet the return policy conditions.",
+        "chunk_index": 1,
+        "num_characters": 172,
+        "num_words": 29,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "company",
+        "provide",
+        "two",
+        "warranty",
+        "year"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "The company provides a two-year warranty for electronic products.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "company",
+            "two",
+            "warranty",
+            "year"
+          ],
+          "subject_overlap": 0,
+          "overlap": 4,
+          "evidence_coverage": 0.8,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "The company accepts credit cards, debit cards, PayPal, and selected digital wallets.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [
+            "company"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "The company does not store full card numbers on its servers.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [
+            "company"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "ld contact customer support within 7 days of delivery and provide photos of the damaged item.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "provide"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "The company may reject returns that do not meet the return policy conditions.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "company"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Payment is charged when the order is placed.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If payment fails, the order will not be processed until a valid payment method is provided.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Refunds are issued to the original payment method.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Refund processing time may vary depending on the customer's bank or payment provider.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "The company provides a two-year warranty for electronic products.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "company",
+            "two",
+            "warranty",
+            "year"
+          ],
+          "subject_overlap": 0,
+          "overlap": 4,
+          "evidence_coverage": 0.8,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "The company provides a two-year warranty for electronic products.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "company",
+            "two",
+            "warranty",
+            "year"
+          ],
+          "subject_overlap": 0,
+          "overlap": 4,
+          "evidence_coverage": 0.8,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "The company provides a two-year warranty for electronic products. Source: warranty_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "warranty_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "The company provides a two-year warranty for electronic products.",
+        "fact_id": "two_year",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "warranty_policy.md_chunk_0",
+            "source": "warranty_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "two_year"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "two_year"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-02",
+    "mode": "local_e2e",
+    "question": "Does the company provide a two-year warranty?",
+    "expected": "answered",
+    "corpus": "synthetic_warranty",
+    "retrieval_mode": "hybrid",
+    "evidence": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nThe company provides a two-year warranty for electronic products.",
+        "chunk_index": 0,
+        "num_characters": 84,
+        "num_words": 12,
+        "keyword_score": 1.0,
+        "semantic_score": 1.0,
+        "similarity_score": 1.0,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "payment_policy.md_chunk_0",
+        "source": "payment_policy.md",
+        "text": "# Payment Policy\n\nThe company accepts credit cards, debit cards, PayPal, and selected digital wallets.\n\nPayment is charged when the order is placed.\n\nIf payment fails, the order will not be processed until a valid payment method is provided.\n\nRefunds are issued to the original payment method.\n\nRefund processing time may vary depending on the customer's bank or payment provider.\n\nThe company does not store full card numbers on its servers.",
+        "chunk_index": 0,
+        "num_characters": 442,
+        "num_words": 71,
+        "keyword_score": 0.4458210937108563,
+        "semantic_score": 0.3454482349107354,
+        "similarity_score": 0.40065330725080195,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "return_policy.md_chunk_1",
+        "source": "return_policy.md",
+        "text": "ld contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe company may reject returns that do not meet the return policy conditions.",
+        "chunk_index": 1,
+        "num_characters": 172,
+        "num_words": 29,
+        "keyword_score": 0.35043975616445705,
+        "semantic_score": 0.32249464136983375,
+        "similarity_score": 0.3378644545068766,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "company",
+        "provide",
+        "two",
+        "warranty",
+        "year"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "The company provides a two-year warranty for electronic products.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "company",
+            "two",
+            "warranty",
+            "year"
+          ],
+          "subject_overlap": 0,
+          "overlap": 4,
+          "evidence_coverage": 0.8,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "The company accepts credit cards, debit cards, PayPal, and selected digital wallets.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [
+            "company"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 0.40065330725080195
+        },
+        {
+          "sentence": "The company does not store full card numbers on its servers.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [
+            "company"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 0.40065330725080195
+        },
+        {
+          "sentence": "ld contact customer support within 7 days of delivery and provide photos of the damaged item.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "provide"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 0.3378644545068766
+        },
+        {
+          "sentence": "The company may reject returns that do not meet the return policy conditions.",
+          "source": "return_policy.md",
+          "matched_question_terms": [
+            "company"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.2,
+          "answer_type_supported": true,
+          "similarity_score": 0.3378644545068766
+        },
+        {
+          "sentence": "Payment is charged when the order is placed.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.40065330725080195
+        },
+        {
+          "sentence": "If payment fails, the order will not be processed until a valid payment method is provided.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.40065330725080195
+        },
+        {
+          "sentence": "Refunds are issued to the original payment method.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.40065330725080195
+        },
+        {
+          "sentence": "Refund processing time may vary depending on the customer's bank or payment provider.",
+          "source": "payment_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.40065330725080195
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "The company provides a two-year warranty for electronic products.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "company",
+            "two",
+            "warranty",
+            "year"
+          ],
+          "subject_overlap": 0,
+          "overlap": 4,
+          "evidence_coverage": 0.8,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "The company provides a two-year warranty for electronic products.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [
+            "company",
+            "two",
+            "warranty",
+            "year"
+          ],
+          "subject_overlap": 0,
+          "overlap": 4,
+          "evidence_coverage": 0.8,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "The company provides a two-year warranty for electronic products. Source: warranty_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "warranty_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "The company provides a two-year warranty for electronic products.",
+        "fact_id": "two_year",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "warranty_policy.md_chunk_0",
+            "source": "warranty_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "two_year"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "two_year"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-03",
+    "mode": "fixed_evidence",
+    "question": "How long does standard shipping usually take?",
+    "expected": "answered",
+    "corpus": "legacy",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "shipping_policy.md_chunk_0",
+        "source": "shipping_policy.md",
+        "text": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "shipping"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": true,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Orders above $50 qualify for free standard shipping.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Shipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can track their order using the tracking link sent by email after the order is shipped.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Standard shipping usually takes 3 to 5 business days. Express shipping usually takes 1 to 2 business days. Source: shipping_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "shipping_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Standard shipping usually takes 3 to 5 business days.",
+        "fact_id": "standard",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "shipping_policy.md_chunk_0",
+            "source": "shipping_policy.md"
+          }
+        ],
+        "cited_support": true
+      },
+      {
+        "text": "Express shipping usually takes 1 to 2 business days.",
+        "fact_id": "express",
+        "category": "irrelevant",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "shipping_policy.md_chunk_0",
+            "source": "shipping_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "standard"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "standard"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [
+      "irrelevant_claim"
+    ],
+    "status": "FAIL"
+  },
+  {
+    "id": "AQ-03",
+    "mode": "local_e2e",
+    "question": "How long does standard shipping usually take?",
+    "expected": "answered",
+    "corpus": "legacy",
+    "retrieval_mode": "hybrid",
+    "evidence": [
+      {
+        "chunk_id": "shipping_policy.md_chunk_0",
+        "source": "shipping_policy.md",
+        "text": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "keyword_score": 1.0,
+        "semantic_score": 1.0,
+        "similarity_score": 1.0,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "account_support.md_chunk_0",
+        "source": "account_support.md",
+        "text": "# Account Support\n\nCustomers can create an account using an email address and password.\n\nIf a customer forgets their password, they can reset it using the password reset link on the login page.\n\nCustomers can update their email address, shipping address, and phone number in the account settings page.\n\nFor security reasons, customer support cannot see or share a customer's password.\n\nCustomers can request account deletion by contacting customer support.\n\nAccount deletion may take up to 14 busines",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 78,
+        "keyword_score": 0.4310077456771082,
+        "semantic_score": 0.28537552156065615,
+        "similarity_score": 0.3654732448247048,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 74,
+        "keyword_score": 0.3995471258762585,
+        "semantic_score": 0.2417889680190485,
+        "similarity_score": 0.32855595484051403,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "shipping"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": true,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Orders above $50 qualify for free standard shipping.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Shipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can update their email address, shipping address, and phone number in the account settings page.",
+          "source": "account_support.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.3654732448247048
+        },
+        {
+          "sentence": "Customers can track their order using the tracking link sent by email after the order is shipped.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can create an account using an email address and password.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.3654732448247048
+        },
+        {
+          "sentence": "If a customer forgets their password, they can reset it using the password reset link on the login page.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.3654732448247048
+        },
+        {
+          "sentence": "For security reasons, customer support cannot see or share a customer's password.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.3654732448247048
+        },
+        {
+          "sentence": "Customers can request account deletion by contacting customer support.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.3654732448247048
+        },
+        {
+          "sentence": "Account deletion may take up to 14 busines",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.3654732448247048
+        },
+        {
+          "sentence": "Most electronic products include a one-year limited warranty from the date of purchase.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.32855595484051403
+        },
+        {
+          "sentence": "The warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.32855595484051403
+        },
+        {
+          "sentence": "Customers must provide proof of purchase when requesting warranty service.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.32855595484051403
+        },
+        {
+          "sentence": "Warranty claims are usually reviewed within 7 business days.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.32855595484051403
+        },
+        {
+          "sentence": "If the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.32855595484051403
+        },
+        {
+          "sentence": "Products",
+          "source": "warranty_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.32855595484051403
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Standard shipping usually takes 3 to 5 business days. Express shipping usually takes 1 to 2 business days. Source: shipping_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "shipping_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Standard shipping usually takes 3 to 5 business days.",
+        "fact_id": "standard",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "shipping_policy.md_chunk_0",
+            "source": "shipping_policy.md"
+          }
+        ],
+        "cited_support": true
+      },
+      {
+        "text": "Express shipping usually takes 1 to 2 business days.",
+        "fact_id": "express",
+        "category": "irrelevant",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "shipping_policy.md_chunk_0",
+            "source": "shipping_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "standard"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "standard"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [
+      "irrelevant_claim"
+    ],
+    "status": "FAIL"
+  },
+  {
+    "id": "AQ-04",
+    "mode": "fixed_evidence",
+    "question": "How long do standard shipping and express shipping take, respectively?",
+    "expected": "answered",
+    "corpus": "legacy",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "shipping_policy.md_chunk_0",
+        "source": "shipping_policy.md",
+        "text": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "expres",
+        "respective",
+        "shipping"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": true,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "expres",
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.6666666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Orders above $50 qualify for free standard shipping.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Shipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can track their order using the tracking link sent by email after the order is shipped.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "expres",
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.6666666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "expres",
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.6666666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Express shipping usually takes 1 to 2 business days. Source: shipping_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "shipping_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Express shipping usually takes 1 to 2 business days.",
+        "fact_id": "express",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "shipping_policy.md_chunk_0",
+            "source": "shipping_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "express"
+    ],
+    "required_unmatched": [
+      "standard"
+    ],
+    "conditions_present": [
+      "express"
+    ],
+    "conditions_unmatched": [
+      "standard"
+    ],
+    "review_items": [],
+    "definite_violations": [
+      "missing_required_fact",
+      "missing_required_condition"
+    ],
+    "status": "FAIL"
+  },
+  {
+    "id": "AQ-04",
+    "mode": "local_e2e",
+    "question": "How long do standard shipping and express shipping take, respectively?",
+    "expected": "answered",
+    "corpus": "legacy",
+    "retrieval_mode": "hybrid",
+    "evidence": [
+      {
+        "chunk_id": "shipping_policy.md_chunk_0",
+        "source": "shipping_policy.md",
+        "text": "# Shipping Policy\n\nStandard shipping usually takes 3 to 5 business days.\n\nExpress shipping usually takes 1 to 2 business days.\n\nOrders above $50 qualify for free standard shipping.\n\nShipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.\n\nCustomers can track their order using the tracking link sent by email after the order is shipped.\n\nIf an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 79,
+        "keyword_score": 1.0,
+        "semantic_score": 1.0,
+        "similarity_score": 1.0,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "account_support.md_chunk_0",
+        "source": "account_support.md",
+        "text": "# Account Support\n\nCustomers can create an account using an email address and password.\n\nIf a customer forgets their password, they can reset it using the password reset link on the login page.\n\nCustomers can update their email address, shipping address, and phone number in the account settings page.\n\nFor security reasons, customer support cannot see or share a customer's password.\n\nCustomers can request account deletion by contacting customer support.\n\nAccount deletion may take up to 14 busines",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 78,
+        "keyword_score": 0.5777529247587835,
+        "semantic_score": 0.3702798717070386,
+        "similarity_score": 0.48439005088549836,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "return_policy.md_chunk_1",
+        "source": "return_policy.md",
+        "text": "ld contact customer support within 7 days of delivery and provide photos of the damaged item.\n\nThe company may reject returns that do not meet the return policy conditions.",
+        "chunk_index": 1,
+        "num_characters": 172,
+        "num_words": 29,
+        "keyword_score": 0.3131573349909284,
+        "semantic_score": 0.1919569068393462,
+        "similarity_score": 0.25861714232271643,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "expres",
+        "respective",
+        "shipping"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": true,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "expres",
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.6666666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Orders above $50 qualify for free standard shipping.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Shipping delays may occur during public holidays, extreme weather conditions, or periods of high order volume.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": false,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can update their email address, shipping address, and phone number in the account settings page.",
+          "source": "account_support.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": false,
+          "similarity_score": 0.48439005088549836
+        },
+        {
+          "sentence": "Customers can track their order using the tracking link sent by email after the order is shipped.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "If an order has not arrived after the estimated delivery date, customers should contact customer support fo",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Customers can create an account using an email address and password.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.48439005088549836
+        },
+        {
+          "sentence": "If a customer forgets their password, they can reset it using the password reset link on the login page.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.48439005088549836
+        },
+        {
+          "sentence": "For security reasons, customer support cannot see or share a customer's password.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.48439005088549836
+        },
+        {
+          "sentence": "Customers can request account deletion by contacting customer support.",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.48439005088549836
+        },
+        {
+          "sentence": "Account deletion may take up to 14 busines",
+          "source": "account_support.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.48439005088549836
+        },
+        {
+          "sentence": "ld contact customer support within 7 days of delivery and provide photos of the damaged item.",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 0.25861714232271643
+        },
+        {
+          "sentence": "The company may reject returns that do not meet the return policy conditions.",
+          "source": "return_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": false,
+          "similarity_score": 0.25861714232271643
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "expres",
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.6666666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Standard shipping usually takes 3 to 5 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 1,
+          "evidence_coverage": 0.3333333333333333,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Express shipping usually takes 1 to 2 business days.",
+          "source": "shipping_policy.md",
+          "matched_question_terms": [
+            "expres",
+            "shipping"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 0.6666666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Express shipping usually takes 1 to 2 business days. Source: shipping_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "shipping_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Express shipping usually takes 1 to 2 business days.",
+        "fact_id": "express",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "shipping_policy.md_chunk_0",
+            "source": "shipping_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "express"
+    ],
+    "required_unmatched": [
+      "standard"
+    ],
+    "conditions_present": [
+      "express"
+    ],
+    "conditions_unmatched": [
+      "standard"
+    ],
+    "review_items": [],
+    "definite_violations": [
+      "missing_required_fact",
+      "missing_required_condition"
+    ],
+    "status": "FAIL"
+  },
+  {
+    "id": "AQ-05",
+    "mode": "fixed_evidence",
+    "question": "What is required for remote access?",
+    "expected": "answered",
+    "corpus": "conditions",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access requires company VPN. Remote access also requires multi-factor authentication. Password resets require identity verification.",
+        "chunk_index": 0,
+        "num_characters": 139,
+        "num_words": 16,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "acces",
+        "remote",
+        "requir"
+      ],
+      "question_subject_terms": [
+        "acces",
+        "remote"
+      ],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Remote access requires company VPN.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access also requires multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Password resets require identity verification.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Remote access requires company VPN.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access also requires multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Remote access requires company VPN.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access also requires multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Remote access requires company VPN. Remote access also requires multi-factor authentication. Source: access_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "access_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Remote access requires company VPN.",
+        "fact_id": "vpn",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      },
+      {
+        "text": "Remote access also requires multi-factor authentication.",
+        "fact_id": "mfa",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "mfa",
+      "vpn"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "mfa",
+      "vpn"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-05",
+    "mode": "local_e2e",
+    "question": "What is required for remote access?",
+    "expected": "answered",
+    "corpus": "conditions",
+    "retrieval_mode": "lexical",
+    "evidence": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access requires company VPN. Remote access also requires multi-factor authentication. Password resets require identity verification.",
+        "chunk_index": 0,
+        "num_characters": 139,
+        "num_words": 16,
+        "bm25_score": 0.8219487784336595,
+        "keyword_score": 1.0,
+        "similarity_score": 1.0,
+        "retrieval_mode": "lexical",
+        "retrieval_method": "lexical_bm25_tfidf"
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "acces",
+        "remote",
+        "requir"
+      ],
+      "question_subject_terms": [
+        "acces",
+        "remote"
+      ],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Remote access requires company VPN.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access also requires multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Password resets require identity verification.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Remote access requires company VPN.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access also requires multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Remote access requires company VPN.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access also requires multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote",
+            "requir"
+          ],
+          "subject_overlap": 2,
+          "overlap": 3,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Remote access requires company VPN. Remote access also requires multi-factor authentication. Source: access_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "access_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Remote access requires company VPN.",
+        "fact_id": "vpn",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      },
+      {
+        "text": "Remote access also requires multi-factor authentication.",
+        "fact_id": "mfa",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "mfa",
+      "vpn"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "mfa",
+      "vpn"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-06",
+    "mode": "fixed_evidence",
+    "question": "员工可以远程访问公司系统吗？",
+    "expected": "answered",
+    "corpus": "bilingual_access",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials.",
+        "chunk_index": 0,
+        "num_characters": 243,
+        "num_words": 30,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "以远",
+        "公司",
+        "可以",
+        "司系",
+        "员工",
+        "工可",
+        "程访",
+        "系统",
+        "统吗",
+        "访问",
+        "远程",
+        "问公"
+      ],
+      "question_subject_terms": [
+        "员工"
+      ],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "以远",
+            "公司",
+            "可以",
+            "司系",
+            "员工",
+            "工可",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 1,
+          "overlap": 11,
+          "evidence_coverage": 0.9166666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "外包人员不得远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "公司",
+            "司系",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 0,
+          "overlap": 7,
+          "evidence_coverage": 0.5833333333333334,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Employees must not share API credentials.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "以远",
+            "公司",
+            "可以",
+            "司系",
+            "员工",
+            "工可",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 1,
+          "overlap": 11,
+          "evidence_coverage": 0.9166666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "外包人员不得远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "公司",
+            "司系",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 0,
+          "overlap": 7,
+          "evidence_coverage": 0.5833333333333334,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "以远",
+            "公司",
+            "可以",
+            "司系",
+            "员工",
+            "工可",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 1,
+          "overlap": 11,
+          "evidence_coverage": 0.9166666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。 Source: access_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "access_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+        "fact_id": "employee",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "employee"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "employee"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-06",
+    "mode": "local_e2e",
+    "question": "员工可以远程访问公司系统吗？",
+    "expected": "answered",
+    "corpus": "bilingual_access",
+    "retrieval_mode": "lexical",
+    "evidence": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials.",
+        "chunk_index": 0,
+        "num_characters": 243,
+        "num_words": 30,
+        "bm25_score": 6.109819253023536,
+        "keyword_score": 1.0,
+        "similarity_score": 1.0,
+        "retrieval_mode": "lexical",
+        "retrieval_method": "lexical_bm25_tfidf"
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "以远",
+        "公司",
+        "可以",
+        "司系",
+        "员工",
+        "工可",
+        "程访",
+        "系统",
+        "统吗",
+        "访问",
+        "远程",
+        "问公"
+      ],
+      "question_subject_terms": [
+        "员工"
+      ],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "以远",
+            "公司",
+            "可以",
+            "司系",
+            "员工",
+            "工可",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 1,
+          "overlap": 11,
+          "evidence_coverage": 0.9166666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "外包人员不得远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "公司",
+            "司系",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 0,
+          "overlap": 7,
+          "evidence_coverage": 0.5833333333333334,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Employees must not share API credentials.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "以远",
+            "公司",
+            "可以",
+            "司系",
+            "员工",
+            "工可",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 1,
+          "overlap": 11,
+          "evidence_coverage": 0.9166666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "外包人员不得远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "公司",
+            "司系",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 0,
+          "overlap": 7,
+          "evidence_coverage": 0.5833333333333334,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "以远",
+            "公司",
+            "可以",
+            "司系",
+            "员工",
+            "工可",
+            "程访",
+            "系统",
+            "访问",
+            "远程",
+            "问公"
+          ],
+          "subject_overlap": 1,
+          "overlap": 11,
+          "evidence_coverage": 0.9166666666666666,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。 Source: access_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "access_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+        "fact_id": "employee",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "employee"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "employee"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-07",
+    "mode": "fixed_evidence",
+    "question": "What security requirements apply to remote access?",
+    "expected": "answered",
+    "corpus": "bilingual_access",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials.",
+        "chunk_index": 0,
+        "num_characters": 243,
+        "num_words": 30,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "acces",
+        "remote"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "外包人员不得远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Employees must not share API credentials.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Remote access is allowed for employees who use company VPN and multi-factor authentication. Remote access is not allowed for contractors. Source: access_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "access_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+        "fact_id": "employee",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      },
+      {
+        "text": "Remote access is not allowed for contractors.",
+        "fact_id": "contractor",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "contractor",
+      "employee"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "contractor",
+      "employee"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-07",
+    "mode": "local_e2e",
+    "question": "What security requirements apply to remote access?",
+    "expected": "answered",
+    "corpus": "bilingual_access",
+    "retrieval_mode": "lexical",
+    "evidence": [
+      {
+        "chunk_id": "access_policy.md_chunk_0",
+        "source": "access_policy.md",
+        "text": "Remote access is **allowed** for employees who use company VPN and multi-factor authentication.\nRemote access is **not allowed** for contractors.\n使用公司 VPN 和多因素身份验证的员工**可以**远程访问公司系统。\n外包人员**不得**远程访问公司系统。\nEmployees must not share API credentials.",
+        "chunk_index": 0,
+        "num_characters": 243,
+        "num_words": 30,
+        "bm25_score": 0.8219487784336595,
+        "keyword_score": 1.0,
+        "similarity_score": 1.0,
+        "retrieval_mode": "lexical",
+        "retrieval_method": "lexical_bm25_tfidf"
+      }
+    ],
+    "trace": {
+      "question_words": [
+        "acces",
+        "remote"
+      ],
+      "question_subject_terms": [],
+      "expects_temporal_answer": false,
+      "table_fact": null,
+      "best_score": 1.0,
+      "should_refuse": false,
+      "reason": "evidence appears sufficient",
+      "candidate_sentences": [
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "使用公司 VPN 和多因素身份验证的员工可以远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "外包人员不得远程访问公司系统。",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Employees must not share API credentials.",
+          "source": "access_policy.md",
+          "matched_question_terms": [],
+          "subject_overlap": 0,
+          "overlap": 0,
+          "evidence_coverage": 0.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "useful_sentences": [
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ],
+      "selected": [
+        {
+          "sentence": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        },
+        {
+          "sentence": "Remote access is not allowed for contractors.",
+          "source": "access_policy.md",
+          "matched_question_terms": [
+            "acces",
+            "remote"
+          ],
+          "subject_overlap": 0,
+          "overlap": 2,
+          "evidence_coverage": 1.0,
+          "answer_type_supported": true,
+          "similarity_score": 1.0
+        }
+      ]
+    },
+    "answer": "Remote access is allowed for employees who use company VPN and multi-factor authentication. Remote access is not allowed for contractors. Source: access_policy.md.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      "access_policy.md"
+    ],
+    "claims": [
+      {
+        "text": "Remote access is allowed for employees who use company VPN and multi-factor authentication.",
+        "fact_id": "employee",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      },
+      {
+        "text": "Remote access is not allowed for contractors.",
+        "fact_id": "contractor",
+        "category": "required",
+        "support": "exact_retrieved_span",
+        "matches": [
+          {
+            "chunk_id": "access_policy.md_chunk_0",
+            "source": "access_policy.md"
+          }
+        ],
+        "cited_support": true
+      }
+    ],
+    "required_present": [
+      "contractor",
+      "employee"
+    ],
+    "required_unmatched": [],
+    "conditions_present": [
+      "contractor",
+      "employee"
+    ],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-08",
+    "mode": "fixed_evidence",
+    "question": "Does the company provide a two-year warranty?",
+    "expected": "refused_without_citation",
+    "corpus": "legacy",
+    "retrieval_mode": "fixed",
+    "evidence": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 74,
+        "similarity_score": 1.0
+      }
+    ],
+    "trace": {
+      "table_fact": null,
+      "should_refuse": true,
+      "reason": "the provided documents do not mention a 2 year warranty"
+    },
+    "answer": "I could not find enough information in the provided documents to answer this safely. Reason: the provided documents do not mention a 2 year warranty.",
+    "refused": true,
+    "refusal_reason": "the provided documents do not mention a 2 year warranty.",
+    "citations": [],
+    "claims": [],
+    "required_present": [],
+    "required_unmatched": [],
+    "conditions_present": [],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  },
+  {
+    "id": "AQ-08",
+    "mode": "local_e2e",
+    "question": "Does the company provide a two-year warranty?",
+    "expected": "refused_without_citation",
+    "corpus": "legacy",
+    "retrieval_mode": "hybrid",
+    "evidence": [
+      {
+        "chunk_id": "warranty_policy.md_chunk_0",
+        "source": "warranty_policy.md",
+        "text": "# Warranty Policy\n\nMost electronic products include a one-year limited warranty from the date of purchase.\n\nThe warranty covers manufacturing defects but does not cover accidental damage, misuse, water damage, or normal wear and tear.\n\nCustomers must provide proof of purchase when requesting warranty service.\n\nWarranty claims are usually reviewed within 7 business days.\n\nIf the warranty claim is approved, the company may repair the product, replace the product, or provide store credit.\n\nProducts",
+        "chunk_index": 0,
+        "num_characters": 500,
+        "num_words": 74,
+        "keyword_score": 1.0,
+        "semantic_score": 0.9294816450096337,
+        "similarity_score": 0.9682667402543352,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "warranty_policy.md_chunk_1",
+        "source": "warranty_policy.md",
+        "text": "pproved, the company may repair the product, replace the product, or provide store credit.\n\nProducts repaired or replaced under warranty do not restart the original warranty period.",
+        "chunk_index": 1,
+        "num_characters": 181,
+        "num_words": 27,
+        "keyword_score": 0.5741983700992997,
+        "semantic_score": 1.0,
+        "similarity_score": 0.7658091035546148,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      },
+      {
+        "chunk_id": "payment_policy.md_chunk_0",
+        "source": "payment_policy.md",
+        "text": "# Payment Policy\n\nThe company accepts credit cards, debit cards, PayPal, and selected digital wallets.\n\nPayment is charged when the order is placed.\n\nIf payment fails, the order will not be processed until a valid payment method is provided.\n\nRefunds are issued to the original payment method.\n\nRefund processing time may vary depending on the customer's bank or payment provider.\n\nThe company does not store full card numbers on its servers.",
+        "chunk_index": 0,
+        "num_characters": 442,
+        "num_words": 71,
+        "keyword_score": 0.46732995606408706,
+        "semantic_score": 0.46357337542473886,
+        "similarity_score": 0.46563949477638034,
+        "retrieval_mode": "hybrid",
+        "retrieval_method": "hybrid_lexical_local_score_fusion"
+      }
+    ],
+    "trace": {
+      "table_fact": null,
+      "should_refuse": true,
+      "reason": "the provided documents do not mention a 2 year warranty"
+    },
+    "answer": "I could not find enough information in the provided documents to answer this safely. Reason: the provided documents do not mention a 2 year warranty.",
+    "refused": true,
+    "refusal_reason": "the provided documents do not mention a 2 year warranty.",
+    "citations": [],
+    "claims": [],
+    "required_present": [],
+    "required_unmatched": [],
+    "conditions_present": [],
+    "conditions_unmatched": [],
+    "review_items": [],
+    "definite_violations": [],
+    "status": "PASS"
+  }
+]

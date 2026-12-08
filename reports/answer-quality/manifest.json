@@ -1,0 +1,25 @@
+{
+  "baseline": "1385fc68c857641cf1f32796d703269fbea9f926",
+  "python": "3.11.15",
+  "platform": "macOS-15.7.7-x86_64-i386-64bit",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "sha256": {
+    "fixtures.json": "555f0c71a6bc0de291685a0e4875c05ea15559d166ccdfde87e7e68783608904",
+    "frozen_evidence.json": "0f05a59256e752cc2e0f2a5742b76e44a336ba07038a7f6556c570504eb0e220",
+    "run_baseline.py": "7bd0916b227f5e0ea4055fb608e9e195cd56787b4d38e1b3c68dbdaaec933128"
+  },
+  "execution": {
+    "extractive": true,
+    "provider_calls": 0,
+    "settings": {
+      "backend": "local",
+      "chunk_size": 500,
+      "overlap": 100,
+      "top_k": 3
+    }
+  }
+}

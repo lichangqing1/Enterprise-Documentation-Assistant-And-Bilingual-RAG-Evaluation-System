@@ -100,6 +100,125 @@ class SimpleRAGPipeline:
         flags=re.IGNORECASE,
     )
 
+    SHIPPING_SERVICE_ALIASES = {
+        "standard": "standard", "regular": "standard", "标准": "standard",
+        "express": "express", "expedited": "express", "加急": "express",
+    }
+    SHIPPING_SERVICE_PATTERN = re.compile(
+        r"(?P<en>[a-z0-9]+(?:-[a-z0-9]+)*(?:\s+[a-z0-9]+(?:-[a-z0-9]+)*)*?)"
+        r"[-\s]+(?P<en_head>shipping|delivery)\b"
+        r"|(?P<zh>[\u4e00-\u9fff]+?)\s*(?P<zh_head>配送|运输)",
+        flags=re.IGNORECASE,
+    )
+    SHIPPING_DURATION_QUESTIONS = (
+        re.compile(
+            r"how long (?:do|does) (?P<targets>.+?)(?:\s+(?:usually|typically|normally))?"
+            r"\s+take(?:,?\s+respectively)?", re.IGNORECASE,
+        ),
+        re.compile(
+            r"what (?:is|are) (?:the )?durations? (?:for|of) (?P<targets>.+)",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"(?P<targets>.+?(?:配送|运输))\s*(?:分别)?(?:通常|一般)?"
+            r"(?:需要|需|用时|耗时)?(?:多久|多长时间)",
+        ),
+    )
+    SHIPPING_TARGET_SEPARATOR = re.compile(
+        r"\s+(?:and|or)\s+|,(?:\s*(?:and|or)\s+)?|[，、和与及]", re.IGNORECASE,
+    )
+    SHIPPING_TRACKING_QUESTION = re.compile(
+        r"(?:when does|how long does) (?P<service>.+?) tracking (?:expire|last)"
+        r"|how long is (?P<valid_service>.+?) tracking valid",
+        re.IGNORECASE,
+    )
+    SHIPPING_TRACKING_VALIDITY = re.compile(
+        r"\s+tracking\s+(?:(?:expires?|lasts?|remains? valid)\b|(?:is|are) valid\b)",
+        re.IGNORECASE,
+    )
+    SHIPPING_DURATION_PREDICATE = re.compile(
+        r"^\s*(?:(?:usually|typically|normally)\s+)?"
+        r"(?:take[s]?\b|arrive[s]?\b|require[s]?\b|"
+        r"(?:is|are)\s+(?:delivered|completed)\b|"
+        r"(?:通常|一般)?(?:需要|需|用时|耗时|在))",
+        flags=re.IGNORECASE,
+    )
+
+    @classmethod
+    def _shipping_service_label(cls, match: re.Match) -> str:
+        label = " ".join((match.group("en") or match.group("zh")).lower().split())
+        return cls.SHIPPING_SERVICE_ALIASES.get(label, label)
+
+    @classmethod
+    def _shipping_time_targets(cls, question: str) -> List[str] | None:
+        """Return complete duration targets, [] for ambiguous lists, None for other intents."""
+        question = question.strip().rstrip("?？").strip()
+        for pattern in cls.SHIPPING_DURATION_QUESTIONS:
+            intent = pattern.fullmatch(question)
+            if intent is not None:
+                break
+        else:
+            return None
+
+        parts = cls.SHIPPING_TARGET_SEPARATOR.split(intent.group("targets"))
+        last = cls.SHIPPING_SERVICE_PATTERN.fullmatch(parts[-1].strip())
+        if last is None:
+            # Duration grammar alone does not make this a delivery-duration
+            # question (e.g. "standard shipping tracking").
+            if len(parts) > 1 and any(cls.SHIPPING_SERVICE_PATTERN.fullmatch(p.strip()) for p in parts):
+                return []
+            return None
+
+        targets = []
+        for part in parts:
+            part = part.strip()
+            match = cls.SHIPPING_SERVICE_PATTERN.fullmatch(part)
+            if match is None:
+                # A final common noun qualifies bare labels in a coordinated
+                # list, e.g. "express and economy shipping".
+                if not part or re.search(r"\b(?:shipping|delivery)\b|配送|运输", part, re.IGNORECASE):
+                    return []
+                suffix = f" {last.group('en_head')}" if last.group("en_head") else last.group("zh_head")
+                match = cls.SHIPPING_SERVICE_PATTERN.fullmatch(part + suffix)
+                if match is None:
+                    return []
+            targets.append(cls._shipping_service_label(match))
+        return list(dict.fromkeys(targets))
+
+    @classmethod
+    def _shipping_duration_scope(cls, sentence: str) -> str | None:
+        """Require a service subject followed by its own duration predicate."""
+        match = cls.SHIPPING_SERVICE_PATTERN.match(sentence)
+        if match is None or cls.SHIPPING_TARGET_SEPARATOR.search(match.group(0)):
+            return None
+        predicate = sentence[match.end():]
+        if not cls.SHIPPING_DURATION_PREDICATE.match(predicate):
+            return None
+        # Keep the time bound to this clause rather than borrowing a duration
+        # from a second service mentioned later in the same sentence.
+        duration_clause = re.split(r"[,;，；]|\b(?:but|while|whereas)\b", predicate, maxsplit=1)[0]
+        if not cls._contains_temporal_evidence(duration_clause):
+            return None
+        return cls._shipping_service_label(match)
+
+    @classmethod
+    def _shipping_tracking_target(cls, question: str) -> str | None:
+        match = cls.SHIPPING_TRACKING_QUESTION.fullmatch(question.strip().rstrip("?").strip())
+        if match is None:
+            return None
+        service = cls.SHIPPING_SERVICE_PATTERN.fullmatch(match.group("service") or match.group("valid_service"))
+        return cls._shipping_service_label(service) if service else None
+
+    @classmethod
+    def _supports_shipping_tracking_validity(cls, sentence: str, target: str) -> bool:
+        match = cls.SHIPPING_SERVICE_PATTERN.match(sentence)
+        return bool(
+            match
+            and cls._shipping_service_label(match) == target
+            and cls.SHIPPING_TRACKING_VALIDITY.match(sentence[match.end():])
+            and cls._contains_temporal_evidence(sentence[match.end():])
+        )
+
     def __init__(
         self,
         vector_store,
@@ -856,6 +975,10 @@ class SimpleRAGPipeline:
         if not question_words:
             return self._safe_no_answer("the question does not contain a specific evidence concept")
         expects_temporal_answer = self._expects_temporal_answer(question)
+        shipping_targets = self._shipping_time_targets(question)
+        if shipping_targets == []:
+            return self._safe_no_answer("could not identify every requested shipping service")
+        tracking_target = self._shipping_tracking_target(question)
         candidate_sentences = []
 
         for chunk in retrieved_chunks:
@@ -874,6 +997,9 @@ class SimpleRAGPipeline:
                     "answer_type_supported": (
                         not expects_temporal_answer
                         or self._contains_temporal_evidence(sentence)
+                    ),
+                    "shipping_duration_scope": (
+                        self._shipping_duration_scope(sentence) if shipping_targets else None
                     ),
                     "similarity_score": chunk.get("similarity_score", 0)
                 })
@@ -906,7 +1032,25 @@ class SimpleRAGPipeline:
             if item["overlap"] > 0
             and item["evidence_coverage"] >= self.min_question_coverage
             and item["answer_type_supported"]
+            and (
+                tracking_target is None
+                or self._supports_shipping_tracking_validity(item["sentence"], tracking_target)
+            )
         ]
+        if shipping_targets:
+            # Duration and scope are checked together. Generic question-word
+            # coverage would drop a valid second service in a compound request.
+            selected = []
+            for target in shipping_targets:
+                candidate = next((
+                    item for item in deduplicated_candidates
+                    if item["shipping_duration_scope"] == target
+                ), None)
+                if candidate is None:
+                    return self._safe_no_answer("no retrieved duration for a requested shipping service")
+                selected.append(candidate)
+            return self._format_selected_sentences(selected)
+
         if not useful_sentences:
             return self._safe_no_answer("no retrieved sentence sufficiently supports the question")
 
@@ -943,6 +1087,10 @@ class SimpleRAGPipeline:
                 covered_terms.update(matched_terms)
                 break
 
+        return self._format_selected_sentences(selected)
+
+    @staticmethod
+    def _format_selected_sentences(selected: List[Dict[str, object]]) -> str:
         answer_parts = [item["sentence"] for item in selected]
         sources = sorted({item["source"] for item in selected})
         return " ".join(answer_parts) + f" Source: {', '.join(sources)}."
